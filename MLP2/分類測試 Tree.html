@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>分類測試 · 客戶資料</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f6f5;--surface:#fff;--ink:#16302e;--muted:#5d726f;--line:#cbd8d6;--pri:#0b5c58;--pri-ink:#fff;--hi:#d8efec;--chip:#fff7e3;--chip-line:#d9b45a;--ok:#1d7a4a;--bad:#b3402f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a19;--surface:#172625;--ink:#e6f0ee;--muted:#9bb3af;--line:#35504c;--pri:#5cc4bb;--pri-ink:#0b1f1d;--hi:#1f4642;--chip:#3a3118;--chip-line:#a98a3a;--ok:#6fd49b;--bad:#f0907f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a19;--surface:#172625;--ink:#e6f0ee;--muted:#9bb3af;--line:#35504c;--pri:#5cc4bb;--pri-ink:#0b1f1d;--hi:#1f4642;--chip:#3a3118;--chip-line:#a98a3a;--ok:#6fd49b;--bad:#f0907f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 130px}
+h1{font-size:27px;line-height:1.3;margin:6px 0 10px}
+h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+p{margin:0 0 12px}.muted{color:var(--muted);font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.btn{background:var(--pri);color:var(--pri-ink);border:0;border-radius:12px;min-height:54px;padding:0 24px;font-weight:700;width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);font-weight:500}
+.facts{list-style:none;padding:0;margin:14px 0 20px}.facts li{padding:9px 0 9px 32px;position:relative;border-top:1px solid var(--line)}
+.facts li::before{content:"✓";position:absolute;left:6px;color:var(--pri);font-weight:700}
+.layout{display:grid;gap:16px}
+@media(min-width:820px){.layout{grid-template-columns:290px 1fr;align-items:start}.pool{position:sticky;top:12px;max-height:calc(100vh - 150px);overflow:auto}}
+.zone{background:var(--surface);border:2px dashed var(--line);border-radius:14px;padding:12px;min-height:90px;transition:background .15s,border-color .15s}
+.zone.sub{background:var(--bg);margin:6px 0;border-style:solid}
+.zone.over,.pool.over{background:var(--hi);border-color:var(--pri);border-style:solid}
+.zone.fixed{margin-top:6px}
+.gt{flex:1;font-weight:700}.n{color:var(--muted);font-weight:400;font-size:15px}
+.grip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:4px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font-weight:700;letter-spacing:-2px;min-height:36px;display:inline-flex;align-items:center}
+.grip.sel{outline:3px solid var(--pri);background:var(--hi)}
+.ib{border:0;background:none;color:var(--muted);padding:6px;min-width:36px;min-height:36px;border-radius:8px;font-size:16px}
+.ib:hover{background:var(--hi)}
+#rn{flex:1;min-width:0;font:inherit;font-weight:700;padding:4px 8px;border:2px solid var(--pri);border-radius:8px;background:var(--surface);color:var(--ink)}
+.slot{height:26px;margin:-9px 0;position:relative;z-index:2}
+.slot.over::after{content:"";position:absolute;left:0;right:0;top:10px;height:6px;background:var(--pri);border-radius:3px}
+.sg .slot{height:34px;margin:-4px 0}
+.sg .slot::after{content:"放到這裡";position:absolute;inset:3px 0;border:2px dashed var(--pri);border-radius:8px;color:var(--pri);font-size:14px;text-align:center;line-height:24px}
+.sg .slot.over::after{background:var(--hi);height:auto}
+.si .slot::after{content:"變成新分類"}
+.pool{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--chip);border:1.5px solid var(--chip-line);border-radius:10px;padding:9px 12px;margin:7px 0;min-height:48px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.chip::before{content:"⋮⋮";color:var(--muted);letter-spacing:-2px;font-weight:700}
+.chip.sel{outline:3px solid var(--pri);background:var(--hi)}.lift{opacity:.35}
+.ins-b{box-shadow:0 -5px 0 var(--pri)}.ins-a{box-shadow:0 5px 0 var(--pri)}
+.ghost-chip{position:fixed;z-index:50;pointer-events:none;margin:0;width:240px;box-shadow:0 8px 24px rgba(0,0,0,.3);transform:rotate(-2deg);background:var(--chip);border:1.5px solid var(--chip-line);border-radius:10px;padding:9px 12px;font-weight:700}
+.add{display:flex;gap:8px;margin-top:14px}
+.add input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.add button{border:2px solid var(--line);background:transparent;border-radius:10px;padding:0 16px;min-height:48px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:20}
+.dock>div{max-width:1000px;margin:0 auto;display:flex;gap:14px;align-items:center}
+.dock .btn{width:auto;flex:none;min-width:160px}.dock .msg{flex:1}
+.tip{background:var(--chip);border-radius:10px;padding:10px 14px;font-size:15px;margin-bottom:14px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:0;font:14px/1.5 inherit;white-space:pre-wrap}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:14px}
+textarea{width:100%;height:140px;font:12px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const G0=[{id:'hold',name:'持有產品',parent:null},{id:'credit',name:'授信資訊',parent:null},{id:'trade',name:'貿易產品資訊',parent:null},{id:'detail',name:'客戶詳細資料',parent:null}];
+const ASIS={hold:'持有產品',credit:'授信資訊',trade:'貿易產品資訊'};
+const ASIS_TREE='持有產品\n  ├ 投資產品\n  ├ 保險\n  ├ 信用卡\n  ├ Trade Finance(押匯)\n  ├ 保理 (進口/出口)\n  ├ 企業理財戶口\n  ├ 商務卡\n  ├ 強積金\n  └ 公司客戶網上銀行\n授信資訊\n貿易產品資訊';
+const mk=(o,arr,ks=[],a)=>arr.map(n=>({n,o,a,k:ks.includes(n)}));
+const ITEMS=[
+ ...mk('hold',['投資產品','保險','信用卡','Trade Finance(押匯)'],['Trade Finance(押匯)'],'持有產品(原本在財務戶口資料內)'),
+ ...mk('hold',['保理 (進口/出口)','企業理財戶口','商務卡','強積金','公司客戶網上銀行'],['保理 (進口/出口)','企業理財戶口','商務卡','強積金','公司客戶網上銀行']),
+ ...mk('credit',['客戶評級資料','授信額度資料','結算額度資料','押匯額度資訊','押品保險資料'],['押匯額度資訊']),
+ ...mk('trade',['貿易產品逾期'],['貿易產品逾期']),
+ ...mk(null,['BOC Bill','預批額度'],[],'(現有目錄沒有這項)')];
+const ORDER=ITEMS.map((_,i)=>i).sort(()=>Math.random()-.5);
+const S={screen:'intro',pos:{},G:G0.map(g=>({...g})),sel:null,selG:null,nc:0,ren:null,msg:''};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const gget=id=>S.G.find(g=>g.id===id);
+const kids=p=>S.G.filter(g=>g.parent===p);
+const gpath=id=>id==='unsure'?'不確定放哪裡':!id?'(未分類)':(g=>g.parent?gpath(g.parent)+' › '+g.name:g.name)(gget(id));
+const chip=i=>`<div class="chip ${S.sel===i?'sel':''}" data-i="${i}" role="button" tabindex="0">${esc(ITEMS[i].n)}</div>`;
+const left=()=>ITEMS.length-Object.keys(S.pos).length;
+const slot=(p,i)=>`<div class="slot" data-par="${p}" data-idx="${i}"></div>`;
+
+function zone(g,d){
+  const its=ORDER.filter(i=>S.pos[i]===g.id),ch=kids(g.id);
+  const title=S.ren===g.id?`<input id="rn" value="${esc(g.name)}" maxlength="20">`:`<span class="gt">${esc(g.name)}</span>`;
+  return `<div class="zone zone-t ${d?'sub':''}" data-g="${g.id}"><h2><span class="grip ${S.selG===g.id?'sel':''}" data-gid="${g.id}" role="button" tabindex="0" title="拖動這個分類">⋮⋮</span>${title}<span class="n">${its.length} 張</span><button class="ib" data-ren="${g.id}" title="改名">✎</button><button class="ib" data-del="${g.id}" title="刪除這個分類">✕</button></h2>
+  ${its.map(chip).join('')}${!its.length&&!ch.length?'<div class="muted">把卡片或其他分類拖進來</div>':''}
+  ${ch.length?slot(g.id,0)+ch.map((c,k)=>zone(c,1)+slot(g.id,k+1)).join(''):''}</div>`;
+}
+
+function render(){
+  app.classList.toggle('sg',S.selG!=null||S.sel!=null);app.classList.toggle('si',S.sel!=null);
+  if(S.screen==='intro'){
+    app.innerHTML=`<h1>幫我們把系統目錄整理得更好</h1><div class="box" style="max-width:640px"><p>這個測試分兩部分,都是用拖動完成:</p>
+    <ul class="facts"><li>把「功能名稱」卡片,拖到你覺得適合的分類</li><li>分類本身也可以拖動:改順序、放進另一個分類裡面、改名,或刪除不需要的</li><li>卡片也可以拖到分類之間的空位,讓它自己變成一個分類</li><li>手機或平板:先點一下要移動的項目,再點目的地</li><li>沒有對錯,按你平時的習慣和想法來;不確定的卡片放進「不確定放哪裡」</li></ul><button class="btn" id="go">開始</button></div>`;
+    document.getElementById('go').onclick=()=>{S.screen='sort';render()};return;}
+  if(S.screen==='done')return done();
+  const tops=kids(null);
+  const selName=S.sel!=null?ITEMS[S.sel].n:S.selG?gget(S.selG).name:'';
+  app.innerHTML=`<h1>整理目錄</h1>
+  <div class="tip">${S.msg||(selName?`已選「<b>${esc(selName)}</b>」,請點選要放入的位置。`:'拖動卡片到分類裡;也可以把卡片拖到分類之間的空位,讓它自己變成分類。分類可用左邊的 ⋮⋮ 拖動。把卡片放在另一張卡片的上方或下方,可以調整順序。')}</div>
+  <div class="layout"><div class="pool zone-t" data-g="pool"><h2>未分類的卡片 <span class="n">${left()} 張</span></h2>${ORDER.filter(i=>!(i in S.pos)).map(chip).join('')||'<p class="muted">全部放好了 🎉</p>'}</div>
+  <div>${slot('top',0)}${tops.map((g,k)=>zone(g,0)+slot('top',k+1)).join('')}
+  <div class="zone zone-t fixed" data-g="unsure"><h2><span class="gt">不確定放哪裡</span><span class="n">${ORDER.filter(i=>S.pos[i]==='unsure').length} 張</span></h2>${ORDER.filter(i=>S.pos[i]==='unsure').map(chip).join('')}</div>
+  ${S.nc<6?`<div class="add"><input id="ng" placeholder="新增我自己的分類,例如:貿易融資" maxlength="20"><button id="ag">新增</button></div>`:''}</div></div>
+  <div class="dock"><div><span class="msg">${left()?`還有 <b>${left()}</b> 張卡片未分類`:'全部分類完成,可以提交了'}</span><button class="btn" id="fin" ${left()?'disabled':''}>完成</button></div></div>`;
+  document.getElementById('fin').onclick=()=>{S.screen='done';render();scrollTo(0,0)};
+  const ag=document.getElementById('ag');
+  if(ag)ag.onclick=()=>{const v=document.getElementById('ng').value.trim();if(!v)return;S.G.push({id:'c'+(++S.nc),name:v,parent:null});render()};
+  app.querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>{S.ren=b.dataset.ren;render()});
+  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delG(b.dataset.del));
+  const rn=document.getElementById('rn');
+  if(rn){rn.focus();rn.select();const c=()=>{if(S.ren){const g=gget(S.ren);const v=rn.value.trim();if(v)g.name=v;S.ren=null;render()}};rn.onblur=c;rn.onkeydown=e=>{if(e.key==='Enter')rn.blur()}}
+}
+function delG(id){
+  const g=gget(id);
+  const n=ORDER.filter(i=>S.pos[i]===id).length;
+  S.G.forEach(x=>{if(x.parent===id)x.parent=g.parent});
+  Object.keys(S.pos).forEach(i=>{if(S.pos[i]===id||S.pos[i]==='@'+id)delete S.pos[i]});
+  S.G=S.G.filter(x=>x.id!==id);S.msg=n?`已刪除「${g.name}」,裡面的 ${n} 張卡片已放回左邊。`:'';render();
+}
+function promote(i,t){
+  const par=t.dataset.par==='top'?null:t.dataset.par;S.msg='';
+  if(par&&gget(par).parent){S.msg='分類裡面最多只能再放一層。';S.sel=null;return render()}
+  const id='p'+i;S.G.push({id,name:ITEMS[i].n,parent:null,src:i});S.pos[i]='@'+id;S.sel=null;
+  moveGroup(id,par,+t.dataset.idx);
+}
+function placeItem(i,g){if(g==='pool')delete S.pos[i];else S.pos[i]=g;S.sel=null;render()}
+function moveGroup(id,par,idx){
+  const g=gget(id);S.msg='';
+  if(par===id||(par&&gget(par).parent===id))S.msg='不能把分類放進它自己裡面。';
+  else if(par&&gget(par).parent)S.msg='分類裡面最多只能再放一層。';
+  else if(par&&kids(id).length)S.msg='這個分類裡面已有子分類,不能再放進另一個分類。';
+  if(S.msg){S.selG=null;return render()}
+  const sib=kids(par).filter(x=>x.id!==id);
+  const oldIdx=kids(g.parent).findIndex(x=>x.id===id);
+  if(idx==='end')idx=sib.length;else if(g.parent===par&&oldIdx>=0&&oldIdx<idx)idx--;
+  S.G=S.G.filter(x=>x.id!==id);g.parent=par;
+  const at=idx>=sib.length?(sib.length?S.G.indexOf(sib[sib.length-1])+1:S.G.length):S.G.indexOf(sib[idx]);
+  S.G.splice(at,0,g);S.selG=null;render();
+}
+function dropGroupOn(id,t){
+  if(!t)return render();
+  if(t.classList.contains('slot'))moveGroup(id,t.dataset.par==='top'?null:t.dataset.par,+t.dataset.idx);
+  else if(t.dataset.g&&!['pool','unsure'].includes(t.dataset.g))moveGroup(id,t.dataset.g,'end');
+  else render();
+}
+
+// ===== Pointer drag (mouse/touch/pen) + tap-to-place =====
+const chipAt=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest('.chip')};
+function reorder(i,j,before){
+  if(S.pos[j]===undefined)delete S.pos[i];else S.pos[i]=S.pos[j];
+  ORDER.splice(ORDER.indexOf(i),1);const k=ORDER.indexOf(j);ORDER.splice(before?k:k+1,0,i);S.sel=null;render();
+}
+let P=null;
+const hit=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest('.slot,.zone-t')};
+document.addEventListener('pointerdown',e=>{
+  if(S.screen!=='sort')return;
+  const gr=e.target.closest('.grip'),c=e.target.closest('.chip');
+  if(!gr&&!c)return;S.msg='';
+  P=gr?{t:'g',id:gr.dataset.gid,el:gr}:{t:'i',id:+c.dataset.i,el:c};
+  Object.assign(P,{x:e.clientX,y:e.clientY,drag:false,gh:null});
+});
+document.addEventListener('pointermove',e=>{
+  if(!P)return;
+  if(!P.drag){if(Math.hypot(e.clientX-P.x,e.clientY-P.y)<7)return;
+    P.drag=true;P.gh=document.createElement('div');P.gh.className='ghost-chip';
+    P.gh.textContent=P.t==='i'?ITEMS[P.id].n:'📁 '+gget(P.id).name;document.body.appendChild(P.gh);
+    P.el.closest(P.t==='g'?'.zone':'.chip').classList.add('lift');app.classList.add('sg');if(P.t==='i')app.classList.add('si')}
+  P.gh.style.left=(e.clientX-40)+'px';P.gh.style.top=(e.clientY-24)+'px';
+  document.querySelectorAll('.over').forEach(z=>z.classList.remove('over'));
+  const z=hit(e.clientX,e.clientY);if(z)z.classList.add('over');
+  document.querySelectorAll('.ins-a,.ins-b').forEach(c=>c.classList.remove('ins-a','ins-b'));
+  if(P.t==='i'){const c=chipAt(e.clientX,e.clientY);if(c&&+c.dataset.i!==P.id){const r=c.getBoundingClientRect();c.classList.add(e.clientY<r.top+r.height/2?'ins-b':'ins-a')}}
+  if(e.clientY<90)scrollBy(0,-14);else if(e.clientY>innerHeight-130)scrollBy(0,14);
+});
+function end(e,cancel){
+  if(!P)return;const p=P;P=null;
+  if(p.drag){p.gh.remove();document.querySelectorAll('.over').forEach(z=>z.classList.remove('over'));
+    const z=cancel?null:hit(e.clientX,e.clientY);
+    const c=p.t==='i'&&!cancel?chipAt(e.clientX,e.clientY):null;
+    if(c&&+c.dataset.i!==p.id){const r=c.getBoundingClientRect();reorder(p.id,+c.dataset.i,e.clientY<r.top+r.height/2)}
+    else if(p.t==='i'){if(!z)render();else if(z.classList.contains('slot'))promote(p.id,z);else placeItem(p.id,z.dataset.g)}
+    else dropGroupOn(p.id,z);
+  }else if(!cancel){
+    if(p.t==='i'){S.selG=null;S.sel=S.sel===p.id?null:p.id}else{S.sel=null;S.selG=S.selG===p.id?null:p.id}
+    render();}
+}
+document.addEventListener('pointerup',e=>end(e,false));
+document.addEventListener('pointercancel',e=>end(e,true));
+document.addEventListener('click',e=>{
+  if(S.screen!=='sort'||e.target.closest('.chip,button,input,.grip'))return;
+  const t=e.target.closest('.slot,.zone-t');if(!t)return;
+  if(S.selG)dropGroupOn(S.selG,t);
+  else if(S.sel!=null){t.classList.contains('slot')?promote(S.sel,t):placeItem(S.sel,t.dataset.g)}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const c=e.target.closest&&e.target.closest('.chip,.grip');if(!c)return;e.preventDefault();
+  if(c.classList.contains('chip')){S.selG=null;S.sel=S.sel===+c.dataset.i?null:+c.dataset.i}
+  else{S.sel=null;S.selG=S.selG===c.dataset.gid?null:c.dataset.gid}
+  render();
+});
+
+// ===== Results =====
+function treeText(){
+  const L=[];const walk=(p,d)=>kids(p).forEach(g=>{L.push('  '.repeat(d)+g.name+(g.src!==undefined?'【由卡片變成分類】':'')+'('+ORDER.filter(i=>S.pos[i]===g.id).length+' 項)');
+    ORDER.filter(i=>S.pos[i]===g.id).forEach(i=>L.push('  '.repeat(d+1)+'· '+ITEMS[i].n));walk(g.id,d+1)});
+  walk(null,0);const u=ORDER.filter(i=>S.pos[i]==='unsure');
+  if(u.length){L.push('不確定放哪裡');u.forEach(i=>L.push('  · '+ITEMS[i].n))}return L.join('\n');
+}
+function done(){
+  const rows=ITEMS.map((it,i)=>({item:it.n,concern:it.k,asIs:it.a||ASIS[it.o],placed:String(S.pos[i]).startsWith('@')?'自己變成分類:'+gpath(S.pos[i].slice(1)):gpath(S.pos[i]),same:S.pos[i]===it.o,isNew:it.o===null}));
+  const same=rows.filter(r=>r.same).length;
+  const own=S.G.map(g=>({name:g.name,parent:g.parent?gget(g.parent).name:null,isAsIs:ASIS[g.id]!==undefined,fromCard:g.src!==undefined,renamed:ASIS[g.id]!==undefined&&ASIS[g.id].split(' › ').pop()!==g.name}));
+  const json=JSON.stringify({categories:own,placements:rows},null,2);
+  app.innerHTML=`<h1>多謝你的幫忙!</h1><div class="box" style="max-width:640px"><p>你的分類會幫助我們把目錄整理得更清楚。你可以關閉這個頁面了。</p><button class="btn ghost" id="again">重新開始(下一位測試者)</button></div>
+  <details style="margin-top:26px"><summary class="muted" style="cursor:pointer;min-height:44px">研究員專用:查看結果(測試者不需要看)</summary><div class="box" style="margin-top:8px">
+  <div class="two"><div><b>現有結構</b><pre>${esc(ASIS_TREE)}</pre></div><div><b>測試者整理的結構</b><pre>${esc(treeText())}</pre></div></div>
+  <p><b>${same} / ${rows.filter(r=>!r.isNew).length}</b> 張卡片與現有位置相同(以分類為準)。★ 是你關注的項目。</p>
+  <div class="scroll"><table><tr><th>卡片</th><th>現有位置</th><th>測試者放在</th><th></th></tr>
+  ${[...rows].sort((a,b)=>b.concern-a.concern).map(r=>`<tr><td>${r.concern?'★ ':''}${esc(r.item)}</td><td>${esc(r.asIs)}</td><td>${esc(r.placed)}</td><td class="${r.isNew?'':r.same?'ok':'bad'}">${r.isNew?'新增卡片':r.same?'相同':'不同'}</td></tr>`).join('')}</table></div>
+  <p class="muted" style="margin-top:12px">完整資料:</p><textarea id="j" readonly>${esc(json)}</textarea><button class="btn ghost" id="cp" style="margin-top:10px">複製資料</button></div></details>`;
+  document.getElementById('again').onclick=()=>{ORDER.sort(()=>Math.random()-.5);S.pos={};S.G=G0.map(g=>({...g}));S.nc=0;S.sel=S.selG=null;S.msg='';S.screen='intro';render();scrollTo(0,0)};
+  document.getElementById('cp').onclick=e=>{const t=document.getElementById('j');t.select();try{navigator.clipboard.writeText(t.value)}catch(_){document.execCommand('copy')}e.target.textContent='已複製 ✓'};
+}
+render();
+</script>
+</body>
+</html>
