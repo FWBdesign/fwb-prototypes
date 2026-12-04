@@ -2,11 +2,11 @@
 <html lang="zh-HK">
 <head>
 <meta charset="utf-8">
-<script>try{window.__lay=localStorage.getItem("mlp4-layout")||"v"}catch(e){window.__lay="v"}</script>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("mlp4-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{const t=localStorage.getItem("mlp4-theme");if(t)document.documentElement.dataset.theme=t;else if(t===null)document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MLP4 投資銷售流程 As-Is</title>
+<title>MLP4 投資銷售流程 As-Is · Mindmap</title>
 <style>
+
 :root{
   --bg:#f6f5f1;--panel:#ffffff;--ink:#1f1f1c;--mute:#6b6a64;--line:#cfcdc4;--soft:#ebe9e1;
   --trunk:#0f6e56;--trunk-bg:#e1f5ee;
@@ -227,12 +227,92 @@ body.v .chip:before{display:none}
 #mxt .cs-m{background:var(--mu-bg)}#mxt .cs-c{background:var(--mc-bg)}#mxt .cs-x{background:var(--mx-bg);color:var(--mute)}
 @media print{#mx{display:none!important}}
 @media print{#tip,.bar,.header-actions{display:none}#scroller{overflow:visible}.lane{display:flex!important}}
+
+/* ---- mindmap ---- */
+:root{--s1i:#0f6e56;--s2i:#185fa5;--s3i:#534ab7;--s4i:#a4502a;--hl:#f5c542}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){--s1i:#5dcaa5;--s2i:#85b7eb;--s3i:#afa9ec;--s4i:#f0a982}}
+:root[data-theme="dark"]{--s1i:#5dcaa5;--s2i:#85b7eb;--s3i:#afa9ec;--s4i:#f0a982}
+html,body{overflow:hidden}
+#stage{flex:1;position:relative;overflow:hidden;cursor:grab;touch-action:none}
+#stage.panning{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#links path{fill:none;stroke-width:2}
+.mn{position:absolute;width:max-content;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer;transition:left .35s ease,top .35s ease,opacity .25s,box-shadow .15s;box-shadow:0 1px 2px rgba(0,0,0,.06);user-select:none;color:var(--ink)}
+.mn:hover{box-shadow:0 2px 10px rgba(0,0,0,.16)}
+.mn.sel{outline:3px solid var(--hl);outline-offset:2px}
+.mn.hit{outline:3px solid var(--hl)}
+.mn.dim{opacity:.22}
+.mn.root{padding:14px 18px;font-weight:700;font-size:19px;background:var(--trunk);color:#fff;border-color:var(--trunk);max-width:230px}
+:root[data-theme="dark"] .mn.root{color:#10241d}
+.mn.stg{padding:9px 14px;max-width:260px;font-weight:600}
+.mn.stg .en{display:block;font-size:12.5px;font-weight:500;letter-spacing:.02em}
+.mn.st1{background:var(--s1);border-color:var(--s1i)}.mn.st1 .en{color:var(--s1i)}
+.mn.st2{background:var(--s2);border-color:var(--s2i)}.mn.st2 .en{color:var(--s2i)}
+.mn.st3{background:var(--s3);border-color:var(--s3i)}.mn.st3 .en{color:var(--s3i)}
+.mn.st4{background:var(--s4);border-color:var(--s4i)}.mn.st4 .en{color:var(--s4i)}
+.mn.step{padding:7px 14px 7px 10px;width:310px;display:flex;gap:9px;align-items:flex-start;font-size:15px;border-width:2px;border-color:var(--trunk)}
+.mn.step .no{font-size:12.5px;color:var(--trunk);font-weight:600}
+.mn.step .t{font-weight:600;display:block;line-height:1.3}
+.mn.step .d{display:block;font-size:13px;color:var(--mute)}
+.mn.step .mx{display:none}
+.mn.step .mx.on{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;margin-top:3px;line-height:1.35}
+.mn.step .ic{flex:none;width:30px;height:30px;border-radius:8px;background:var(--trunk-bg);color:var(--trunk);display:grid;place-items:center;margin-top:2px}
+.mn.step .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mn.step .ic.txt{font:800 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mn.step[data-ms] .ic{background:var(--panel)}
+.mn.step[data-ms="m"]{background:var(--mu-bg);border-color:var(--mu-bd)}
+.mn.step[data-ms="c"]{background:var(--mc-bg);border-color:var(--mc-bd);border-style:dashed}
+.mn.step[data-ms="x"]{background:var(--mx-bg);border-color:var(--mx-bd);border-style:dotted;opacity:.42;filter:grayscale(1)}
+.mn.step[data-ms="x"]:hover{opacity:.85}
+.mn.step[data-ms="mix"]{border-style:dashed}
+.mn.br{padding:6px 11px;max-width:330px;font-size:14px;border-left-width:5px}
+.mn.br .ty{font-size:11.5px;font-weight:600;display:block}
+.mn.gate{border-color:var(--gate);background:var(--gate-bg)}.mn.gate .ty{color:var(--gate)}
+.mn.scenario{border-color:var(--scen);background:var(--scen-bg)}.mn.scenario .ty{color:var(--scen)}
+.mn.exception{border-color:var(--exc);background:var(--exc-bg)}.mn.exception .ty{color:var(--exc)}
+.mn.product{border-color:var(--prod);background:var(--prod-bg)}.mn.product .ty{color:var(--prod)}
+.mn.na{opacity:.22}
+.tag{display:inline-block;font-size:11px;padding:0 5px;border-radius:4px;margin-left:5px;font-weight:600;vertical-align:1px}
+.tag.src{background:var(--trunk-bg);color:var(--trunk)}.tag.inf{background:var(--scen-bg);color:var(--scen)}.tag.ver{background:var(--gate-bg);color:var(--gate)}
+.mtg{position:absolute;right:-13px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;display:grid;place-items:center;cursor:pointer;padding:0;font-family:inherit}
+.mtg:hover{background:var(--soft)}
+#panel{position:absolute;right:0;top:0;bottom:0;width:min(460px,92vw);background:var(--panel);border-left:2px solid var(--scen);box-shadow:-6px 0 18px rgba(0,0,0,.12);transform:translateX(105%);transition:transform .25s ease;overflow:auto;padding:16px 20px 30px;z-index:6;cursor:auto}
+#panel.on{transform:none}
+#panel h2{font-size:18px;margin:2px 40px 4px 0;line-height:1.35}
+#panel h4{font-size:14px;color:var(--mute);margin:14px 0 4px;font-weight:600}
+#panel ul{margin:0;padding-left:19px;font-size:15.5px}
+#panel li{margin:2px 0}
+#panel .meta{font-size:13.5px;color:var(--mute);margin-right:40px}
+#panel .note{background:var(--soft);border-radius:6px;padding:8px 10px;font-size:14.5px}
+#panel .chipx{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;background:var(--soft);margin:2px 4px 2px 0}
+#panel .brl{display:block;text-align:left;width:100%;margin:5px 0;font-size:14.5px;border-radius:8px;padding:5px 9px;border:1px solid;cursor:pointer;font-family:inherit;color:var(--ink)}
+#panel .brl .ty{display:block;font-size:11.5px;font-weight:600}
+#panel .brl.gate{border-color:var(--gate);background:var(--gate-bg)}#panel .brl.gate .ty{color:var(--gate)}
+#panel .brl.scenario{border-color:var(--scen);background:var(--scen-bg)}#panel .brl.scenario .ty{color:var(--scen)}
+#panel .brl.exception{border-color:var(--exc);background:var(--exc-bg)}#panel .brl.exception .ty{color:var(--exc)}
+#panel .brl.product{border-color:var(--prod);background:var(--prod-bg)}#panel .brl.product .ty{color:var(--prod)}
+#panel .brl.stp{border-color:var(--trunk);background:var(--panel)}
+#panel .pi{margin:6px 0}
+#panel .acc{border-top:1px solid var(--line);margin-top:10px}
+#panel .acc:first-of-type{margin-top:14px}
+#panel .acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 2px 5px;font-size:14px;color:var(--mute);font-weight:600;user-select:none}
+#panel .acc>summary::-webkit-details-marker{display:none}
+#panel .acc>summary::before{content:"";width:6px;height:6px;border-right:1.6px solid;border-bottom:1.6px solid;transform:rotate(-45deg);transition:transform .15s;margin:0 3px}
+#panel .acc[open]>summary::before{transform:rotate(45deg)}
+#panel .acc>summary:hover{color:var(--ink)}
+#panel .accb{padding:2px 0 6px}
+#panel .pl{margin:4px 0;font-size:15px}
+.mxsum .lg.lg-x{background:color-mix(in srgb,var(--mx-bg) 42%,var(--bg));border:1.5px dotted color-mix(in srgb,var(--mx-bd) 42%,var(--bg));color:color-mix(in srgb,var(--ink) 42%,var(--bg))}
+.mn.step:not([data-ms]){background:var(--panel);border-color:transparent}
+#zoom{position:absolute;left:14px;bottom:14px;display:flex;gap:6px;z-index:3}
+#zoom .btn{min-width:36px}
 </style>
 </head>
-<body class="v">
+<body>
 <header>
   <div class="title-row">
-    <h1>MLP4 投資銷售流程 As-Is</h1>
+    <h1>MLP4 投資銷售流程 As-Is <span class="sub" style="font-weight:400">· Mindmap 版</span></h1>
     <div class="header-actions">
       <details class="header-menu">
         <summary>參考資料</summary>
@@ -248,7 +328,7 @@ body.v .chip:before{display:none}
         <div class="menu-panel">
           <button class="btn" id="openAll">展開全部分支</button>
           <button class="btn" id="closeAll">收起全部分支</button>
-          <button class="btn" id="layout" title="切換直向 / 橫向">↕ 直向</button>
+          <button class="btn" id="fitBtn" title="置中 (F)">置中顯示全圖</button>
           <button class="btn" id="theme" title="切換淺色 / 深色 / 跟系統">☀ 淺色</button>
           <button class="btn" id="helpBtn">操作說明</button>
         </div>
@@ -266,8 +346,8 @@ body.v .chip:before{display:none}
   </div>
   <dialog id="help" aria-labelledby="helpTitle">
     <h2 id="helpTitle">操作說明</h2>
-    <p>點步驟展開分支及固定詳情，亦可用滑鼠停喺步驟或分支上預覽。</p>
-    <p><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> 切換步驟 · <kbd>M</kbd> 產品矩陣 · <kbd>G</kbd> 術語表 · <kbd>P</kbd> Pain points · <kbd>Esc</kbd> 關閉</p>
+    <p>點節點睇詳情;節點右邊嘅數字 / − 掣展開或收起分支。拖曳空白位置移動畫面,滾輪縮放。</p>
+    <p><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> 切換步驟 · <kbd>F</kbd> 置中 · <kbd>M</kbd> 產品矩陣 · <kbd>G</kbd> 術語表 · <kbd>P</kbd> Pain points · <kbd>Esc</kbd> 關閉</p>
     <form method="dialog"><button class="btn close" aria-label="關閉操作說明" autofocus>×</button></form>
   </dialog>
   <dialog id="sources" aria-labelledby="sourcesTitle">
@@ -279,11 +359,15 @@ body.v .chip:before{display:none}
   </dialog>
 </header>
 <div id="mxsum" class="mxsum"></div>
-<div id="scroller"><div id="canvas"></div></div>
+<div id="stage">
+  <div id="world"><svg id="links"></svg></div>
+  <div id="zoom"><button class="btn" id="zin" aria-label="放大">＋</button><button class="btn" id="zout" aria-label="縮小">－</button><button class="btn" id="fit2" title="置中 (F)">置中</button></div>
+  <aside id="panel" aria-label="詳情"><button class="btn close" id="dx" aria-label="關閉詳情">×</button><div id="pc"></div></aside>
+</div>
 <aside id="gloss" aria-label="術語表"><div class="gh"><h3>術語表 Glossary <button class="btn close" id="gx" aria-label="關閉術語表" title="關閉 (Esc)">×</button></h3><input type="search" id="gq" placeholder="搜尋縮寫 / 全寫 / 解釋"><div class="gf" id="gf"></div></div><div id="gbody"></div></aside>
 <aside id="pain" aria-label="Pain point 表"><div class="gh"><h3><span>Pain point 表 <span class="sub" id="pcnt"></span></span> <button class="btn close" id="px" aria-label="關閉Pain points" title="關閉 (Esc)">×</button></h3><div class="note">取自 Investment_Flow_PainPoint.pdf。「原文建議」= 文件記錄嘅方向,唔等於已決定方案;「相關步驟」係我對應落 flow map 嘅 mapping(推論)。</div><input type="search" id="pq" placeholder="搜尋 ticket # / 關鍵字(例:#586、QIP、ELN)"><div class="gf" id="pf"></div></div><div id="pbody"></div></aside>
 <div id="mx" role="dialog" aria-label="產品矩陣"><div class="mh"><b>產品 × 渠道 × 步驟 矩陣</b><span class="lg lg-m">Must 必做</span><span class="lg lg-c">Conditional 視條件</span><span class="lg lg-x">Skip 跳過</span><span class="sub">★ Complex product · ◆ Structured product(需衍生工具知識)· 「被切」= 原圖文字被截斷 · 點擊 cell → 套用到 flow map</span><button class="btn close" id="mxx" aria-label="關閉產品矩陣" title="關閉 (Esc)">×</button></div><div id="mxwrap"></div></div>
-<div id="tip" role="tooltip"></div>
+
 <script>
 const GLOSS=[
 {g:'角色 / 人員',r:[
@@ -535,8 +619,7 @@ function label(r){return r.g+(r.sc?' · '+r.sc:'')+(r.star?' ★':'')+(r.dia?' �
 return {steps,rows,R,cell,summary,label,stateName:{m:'Must 必做',c:'Conditional 視條件',x:'Skip 跳過'}};
 })();
 
-</script>
-<script>
+
 const META={
  stages:[
   {id:1,en:'Prepare & Approach',zh:'售前準備'},
@@ -1923,15 +2006,6 @@ const NODES=[
   "br": []
  }
 ];
-
-</script>
-<script>
-(function(){
-const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const TAG={src:'來源',inf:'推論',ver:'待核實'};
-
-// ---- step icons (inline SVG, 24x24 stroke) ----
 const IC={
  clipboard:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
@@ -1959,21 +2033,186 @@ const IC={
 };
 const ICON_OF={p0:'clipboard',c1:'user',c2:'shield',c3:'pin',c4:'checks',c5:'list',c6:'present',c7:'file',c8:'wallet',c9:'mic',c10:'cliptick',c11:'filepen',c12:'edit',c13:'gauge',c14:'hourglass',c15:'filetick',c16:'hash',c17:'sign',c18:'link',c19:'copy',c20:'approve',c21:'eye',p22:'repeat'};
 const TXT_IC={c4:'TAQ',c10:'TAQ'};
+
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TAG={src:'來源',inf:'推論',ver:'待核實'};
+const tag=s=>s&&TAG[s]?`<span class="tag ${s}">${TAG[s]}</span>`:'';
 const icon=id=>TXT_IC[id]?`<span class="ic txt" aria-hidden="true">${TXT_IC[id]}</span>`:`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[ICON_OF[id]]||IC.list}</svg></span>`;
 const lbl=n=>typeof n.no==='number'?'STEP '+n.no:n.no;
-const state={types:new Set(Object.keys(META.types)),row:'',ch:'F2F',q:'',sel:null,selBr:null,open:new Set()};
+const nodeById=id=>NODES.find(n=>n.id===id);
+const PAINR={};PAIN.forEach(p=>p.r.split('/').forEach(r=>{r=r.trim();if(!PAINR[r])PAINR[r]=p}));
+const painByNode={};PAIN.forEach(p=>{painByNode[p.n]=(painByNode[p.n]||0)+1});
+const state={types:new Set(Object.keys(META.types)),row:'',ch:'F2F',q:''};
 
-// controls
+// ================= tree =================
+const root={id:'root',kind:'root',ch:[]};
+const byId={root};
+META.stages.forEach(s=>{const sn={id:'s'+s.id,kind:'stage',st:s.id,data:s,ch:[],parent:root};root.ch.push(sn);byId[sn.id]=sn});
+NODES.forEach(n=>{
+  const sn=byId['s'+n.stage];
+  const node={id:n.id,kind:'step',st:n.stage,data:n,ch:[],parent:sn};
+  (n.br||[]).forEach(b=>{const bn={id:b.id,kind:'br',st:n.stage,data:b,ch:[],parent:node};node.ch.push(bn);byId[b.id]=bn});
+  sn.ch.push(node);byId[n.id]=node;
+});
+const open=new Set(['root',...root.ch.map(s=>s.id)]);
+let sel=null;
+const world=$('#world'),svg=$('#links'),stage=$('#stage');
+const els={};
+function html(t){
+  if(t.kind==='root')return 'MLP4 投資銷售流程<br>As-Is';
+  if(t.kind==='stage')return `<span class="en">STAGE ${t.st} · ${esc(t.data.en)}</span>${esc(t.data.zh)}`;
+  if(t.kind==='step'){const n=t.data;return `${icon(n.id)}<span><span class="no">${esc(lbl(n))}${n.time?' · ⏱ '+esc(n.time):''}${painByNode[n.id]?' · ⚠ '+painByNode[n.id]:''}</span><span class="t">${esc(n.t)}</span>${n.d?`<span class="d">${esc(n.d)}</span>`:''}<span class="mx"></span></span>`}
+  const b=t.data;return `<span class="ty">${esc(META.types[b.type]||b.type)}${tag(b.src)}</span>${esc(b.t)}`;
+}
+function el(t){
+  if(els[t.id])return els[t.id];
+  const d=document.createElement('div');
+  d.className='mn '+(t.kind==='root'?'root':t.kind==='stage'?'stg st'+t.st:t.kind==='step'?'step':'br '+t.data.type);
+  d.innerHTML=html(t);d.dataset.id=t.id;d.style.opacity=0;
+  if(t.ch.length&&t.kind!=='root'){const b=document.createElement('button');b.className='mtg';b.dataset.tg=t.id;b.title='展開 / 收起';d.appendChild(b)}
+  world.appendChild(d);els[t.id]=d;
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('stroke',t.kind==='root'?'none':`var(--s${t.st}i)`);
+  if(t.kind==='br')p.setAttribute('stroke-dasharray','5 4');
+  svg.appendChild(p);d._p=p;
+  return d;
+}
+const kids=t=>t.ch.filter(c=>c.kind!=='br'||state.types.has(c.data.type));
+const vis=t=>open.has(t.id)?kids(t):[];
+const GAPX=64,GAPY=10;
+let first=true;
+function layout(){
+  const shown=new Set();
+  (function walk(t){shown.add(t.id);el(t);vis(t).forEach(walk)})(root);
+  Object.entries(els).forEach(([id,d])=>{const on=shown.has(id);d.style.display=on?'':'none';d._p.style.display=on?'':'none'});
+  const colW=[];
+  (function walk(t,dep){t.dep=dep;const d=els[t.id];t.w=d.offsetWidth;t.h=d.offsetHeight;colW[dep]=Math.max(colW[dep]||0,t.w);vis(t).forEach(c=>walk(c,dep+1))})(root,0);
+  const colX=[0];for(let i=1;i<colW.length;i++)colX[i]=colX[i-1]+colW[i-1]+GAPX+(i===1?20:0);
+  let y=0;
+  (function place(t){
+    const ks=vis(t);
+    if(!ks.length){t.y=y;y+=t.h+GAPY+(t.kind==='step'?4:0);return}
+    const y0=y;ks.forEach(place);
+    const a=ks[0],b=ks[ks.length-1];
+    t.y=(a.y+a.h/2+b.y+b.h/2)/2-t.h/2;
+    if(t.y<y0){const sh=y0-t.y;const mv=n=>{n.y+=sh;vis(n).forEach(mv)};ks.forEach(mv);t.y=y0;y+=sh}
+    y=Math.max(y,t.y+t.h+GAPY);
+    if(t.kind==='stage')y+=18;
+  })(root);
+  let W=0;
+  (function draw(t){
+    t.x=colX[t.dep];const d=els[t.id];
+    d.style.left=t.x+'px';d.style.top=t.y+'px';d.style.opacity='';
+    W=Math.max(W,t.x+t.w);
+    const tg=d.querySelector(':scope>.mtg');
+    if(tg){const n=kids(t).length;tg.textContent=open.has(t.id)?'−':n;tg.style.display=n?'':'none'}
+    if(t.parent){
+      const p=t.parent,x1=p.x+p.w+(p.kind==='root'?0:12),y1=p.y+p.h/2,x2=t.x,y2=t.y+t.h/2,mx=(x1+x2)/2;
+      d._p.setAttribute('d',`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+    }
+    vis(t).forEach(draw);
+  })(root);
+  svg.setAttribute('width',W+40);svg.setAttribute('height',y+40);
+  world._w=W;world._h=y;
+  applyDim();
+  if(first){first=false;fit(true)}
+}
+
+// ================= pan / zoom =================
+let tx=20,ty=20,k=1;
+const apply=()=>world.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
+function fit(read){
+  const r=stage.getBoundingClientRect(),pw=$('#panel').classList.contains('on')?$('#panel').offsetWidth:0;
+  k=Math.min(1,(r.width-pw-60)/(world._w||1),(r.height-40)/(world._h||1));k=Math.max(k,read?.85:.3);
+  tx=30;ty=read?20:Math.max(20,(r.height-world._h*k)/2);apply();
+}
+function zoomAt(f,cx,cy){const nk=Math.min(2.5,Math.max(.2,k*f));tx=cx-(cx-tx)*nk/k;ty=cy-(cy-ty)*nk/k;k=nk;apply()}
+stage.addEventListener('wheel',e=>{if(e.target.closest('#panel'))return;e.preventDefault();const r=stage.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let pan=null,moved=false;
+stage.addEventListener('pointerdown',e=>{moved=false;if(e.target.closest('#panel,#zoom,.mtg'))return;pan={x:e.clientX,y:e.clientY,tx,ty};moved=false});
+addEventListener('pointermove',e=>{if(!pan)return;const dx=e.clientX-pan.x,dy=e.clientY-pan.y;if(!moved&&Math.hypot(dx,dy)>4){moved=true;stage.classList.add('panning')}if(moved){tx=pan.tx+dx;ty=pan.ty+dy;apply()}});
+addEventListener('pointerup',()=>{pan=null;stage.classList.remove('panning')});
+const center=()=>{const r=stage.getBoundingClientRect();return [r.width/2,r.height/2]};
+$('#zin').onclick=()=>zoomAt(1.2,...center());
+$('#zout').onclick=()=>zoomAt(1/1.2,...center());
+$('#fit2').onclick=()=>fit();
+
+// ================= detail panel =================
+function toggle(id,force){const on=force!=null?force:!open.has(id);on?open.add(id):open.delete(id);layout()}
+function reveal(id){let p=byId[id].parent;while(p){open.add(p.id);p=p.parent}}
+world.addEventListener('click',e=>{
+  if(moved)return;
+  const tg=e.target.closest('.mtg');if(tg){toggle(tg.dataset.tg);return}
+  const d=e.target.closest('.mn');if(!d)return;
+  const t=byId[d.dataset.id];
+  if(t.kind==='root'){fit();return}
+  if(t.kind!=='br'&&t.ch.length&&!open.has(t.id))toggle(t.id,true);
+  show(t);
+});
+function show(t){
+  if(sel&&els[sel])els[sel].classList.remove('sel');
+  sel=t.id;if(els[t.id])els[t.id].classList.add('sel');
+  $('#pc').innerHTML=detail(t);$('#panel').classList.add('on');$('#panel').scrollTop=0;
+  ensureVisible(t);
+}
+function goTo(id){reveal(id);if(byId[id].kind==='step')open.add(id);layout();show(byId[id])}
+function ensureVisible(t){
+  const r=stage.getBoundingClientRect(),pw=$('#panel').offsetWidth;
+  const sx=tx+t.x*k,sy=ty+t.y*k,ex=sx+t.w*k;
+  if(ex>r.width-pw-20)tx-=ex-(r.width-pw-40);
+  if(tx+t.x*k<20)tx+=20-(tx+t.x*k);
+  if(sy<20)ty+=20-sy;if(sy+t.h*k>r.height-20)ty-=sy+t.h*k-r.height+40;
+  apply();
+}
+const acc=(h,body,on=true)=>body?`<details class="acc"${on?' open':''}><summary>${h}</summary><div class="accb">${body}</div></details>`:'';
+const ul=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+const chips=a=>a&&a.length?a.map(s=>`<span class="chipx">${esc(s)}</span>`).join(''):'';
+function painHtml(ids){
+  if(!ids||!ids.length)return'';
+  const seen=new Set(),items=[];ids.forEach(r=>{const p=PAINR[r];const k=p||r;if(!seen.has(k)){seen.add(k);items.push([r,p])}});
+  return items.map(([r,p])=>p?`<div class="pi"><div class="ph"><button class="ref pk" data-p="${esc(r)}" style="border:0;cursor:pointer" title="喺 Pain point 表搵">${esc(p.r)}</button><span class="pt">${esc(p.t)}</span></div><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.s?`<div class="sg">原文建議:${esc(p.s)}</div>`:''}${p.v?`<div class="vf">待核實:${esc(p.v)}</div>`:''}</div>`:`<div class="pi"><span class="ref">${esc(r)}</span></div>`).join('');
+}
+function detail(t){
+  if(t.kind==='stage'){
+    return `<div class="meta">STAGE ${t.st} · ${esc(t.data.en)}</div><h2>${esc(t.data.zh)}</h2>`+
+      acc(`步驟 (${t.ch.length})`,t.ch.map(c=>`<button class="brl stp" data-go="${c.id}">${esc(lbl(c.data))} · ${esc(c.data.t)}</button>`).join(''));
+  }
+  if(t.kind==='step'){const n=t.data,ks=kids(t);
+    const nodePain=PAIN.filter(p=>p.n===n.id);
+    return `<div class="meta">${esc(lbl(n))} · STAGE ${n.stage} · ${esc(META.stages[n.stage-1].en)}${n.time?' · 時間參考:'+esc(n.time):''}${tag(n.src)}</div><h2>${esc(n.t)}</h2>${n.d?`<div class="sub">${esc(n.d)}</div>`:''}${mxHTML(n.id)}`+
+      acc('Happy flow 做咩',ul(n.what))+acc('規則 / 門檻',ul(n.rules))+
+      acc('系統 / 角色',chips(n.sys),false)+
+      acc('接駁 (MLP6 / 上下游)',n.link?`<div class="note">${esc(n.link)}</div>`:'',false)+
+      acc(`分支 (${ks.length})`,ks.map(c=>`<button class="brl ${c.data.type}" data-go="${c.id}"><span class="ty">${esc(META.types[c.data.type])}</span>${esc(c.data.t)}</button>`).join(''),false)+
+      acc(`呢步相關 Pain point (${nodePain.length})`,nodePain.map(p=>`<div class="pl"><button class="tick pk" data-p="${esc(p.r.split('/')[0].trim())}">${esc(p.r)}</button> ${esc(p.t)}</div>`).join(''),false);
+  }
+  const b=t.data,p=t.parent.data;
+  return `<div class="meta"><span class="t-${b.type}">${esc(META.types[b.type])}</span>${tag(b.src)} · 喺 <a href="#" data-go="${p.id}">${esc(lbl(p))} ${esc(p.t)}</a> 觸發</div><h2>${esc(b.t)}</h2>`+
+    (branchOk(b)?'':`<div class="mxs ms-x">呢個分支唔適用於而家揀嘅產品 / 渠道</div>`)+
+    acc('觸發條件',b.cond?`<div>${esc(b.cond)}</div>`:'')+acc('流程點變 / 結果',ul(b.eff))+
+    acc('產品',chips(b.prod))+acc('渠道',b.ch?chips([].concat(b.ch)):'')+
+    acc('備註',b.note?`<div class="note">${esc(b.note)}</div>`:'')+
+    acc(`相關 Pain point (${new Set((b.pain||[]).map(r=>PAINR[r]||r)).size})`,painHtml(b.pain),false);
+}
+$('#pc').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();goTo(g.dataset.go)});
+const closeP=()=>{$('#panel').classList.remove('on');if(sel&&els[sel])els[sel].classList.remove('sel');sel=null};
+$('#dx').onclick=closeP;
+
+// ================= header controls (same as original) =================
 const branchTypes=Object.entries(META.types);
-$('#typeChips').innerHTML=branchTypes.map(([key,label])=>
-  `<label class="chk t-${key}"><input type="checkbox" value="${key}" checked>${esc(label)}</label>`).join('');
+$('#typeChips').innerHTML=branchTypes.map(([key,label])=>`<label class="chk t-${key}"><input type="checkbox" value="${key}" checked>${esc(label)}</label>`).join('');
 $('#prodSel').innerHTML='<option value="">全部產品</option>'+MX.rows.map(r=>`<option value="${r.id}">${esc(MX.label(r))}</option>`).join('');
 $('#typeChips').addEventListener('change',e=>{
   const {checked,value}=e.target;
   if(checked)state.types.add(value);else state.types.delete(value);
-  const count=state.types.size;
-  $('#filterLabel').textContent=count===branchTypes.length?'分支篩選':`分支篩選 · ${count}/${branchTypes.length}`;
-  applyFilter();
+  const c=state.types.size;
+  $('#filterLabel').textContent=c===branchTypes.length?'分支篩選':`分支篩選 · ${c}/${branchTypes.length}`;
+  if(sel&&byId[sel].kind==='br'&&!state.types.has(byId[sel].data.type))closeP();
+  layout();refreshPanel();
 });
 const headerMenus=[...document.querySelectorAll('.header-menu')];
 document.addEventListener('click',e=>{
@@ -1985,17 +2224,17 @@ document.addEventListener('click',e=>{
     }
   }
 });
-for(const [button,dialog] of [['helpBtn','help'],['sourcesBtn','sources']]){
-  $(`#${button}`).addEventListener('click',()=>$(`#${dialog}`).showModal());
-}
+for(const [button,dialog] of [['helpBtn','help'],['sourcesBtn','sources']])$(`#${button}`).addEventListener('click',()=>$(`#${dialog}`).showModal());
 $('#prodSel').addEventListener('change',e=>{state.row=e.target.value;applyMatrix()});
 $('#chSel').addEventListener('change',e=>{state.ch=e.target.value;applyMatrix()});
-$('#q').addEventListener('input',e=>{state.q=e.target.value.trim().toLowerCase();applyFilter()});
-function setLayout(m){document.body.classList.toggle('v',m==='v');$('#layout').textContent=m==='v'?'↕ 直向':'↔ 橫向';$('#layout').dataset.m=m;
-  try{localStorage.setItem('mlp4-layout',m)}catch(e){}hideTip(true)}
-$('#layout').onclick=()=>setLayout($('#layout').dataset.m==='v'?'h':'v');
-$('#openAll').onclick=()=>{NODES.forEach(n=>state.open.add(n.id));syncOpen()};
-$('#closeAll').onclick=()=>{state.open.clear();syncOpen()};
+$('#q').addEventListener('input',e=>{
+  state.q=e.target.value.trim().toLowerCase();
+  if(state.q)Object.values(byId).forEach(t=>{if(t.kind==='br'&&text(t).includes(state.q))open.add(t.parent.id)});
+  layout();
+});
+$('#openAll').onclick=()=>{Object.values(byId).forEach(t=>t.ch.length&&open.add(t.id));layout();fit()};
+$('#closeAll').onclick=()=>{Object.values(byId).forEach(t=>t.kind==='step'&&open.delete(t.id));layout();fit()};
+$('#fitBtn').onclick=()=>fit();
 const THEMES=[['light','☀ 淺色'],['dark','☾ 深色'],['auto','◐ 跟系統']];
 function setTheme(t){const r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.dataset.theme=t;
   try{localStorage.setItem('mlp4-theme',t==='auto'?'':t)}catch(e){}
@@ -2003,16 +2242,17 @@ function setTheme(t){const r=document.documentElement;if(t==='auto')r.removeAttr
 setTheme(document.documentElement.dataset.theme||'auto');
 $('#theme').onclick=()=>{const i=THEMES.findIndex(x=>x[0]===$('#theme').dataset.t);setTheme(THEMES[(i+1)%3][0])};
 $('#sourceNotes').textContent=META.sourceNotes;
-// glossary slide panel
+
+// ---- glossary ----
 const gs={q:'',g:'all'};
 $('#gf').innerHTML=['all'].concat(GLOSS.map(x=>x.g)).map(g=>`<button data-g="${esc(g)}" class="${g==='all'?'on':''}">${g==='all'?'全部':esc(g)}</button>`).join('');
 function stCls(s){return /文件明確|已確認/.test(s)&&!/推測/.test(s)?'ok':(/待查證|未確認|待確認/.test(s)?'w':'q')}
 function renderGloss(){
-  const q=gs.q;let h='',n=0;
+  const q=gs.q;let h='';
   GLOSS.forEach(grp=>{
     if(gs.g!=='all'&&grp.g!==gs.g)return;
     const rows=grp.r.filter(r=>!q||r.join(' ').toLowerCase().includes(q));
-    if(!rows.length)return;n+=rows.length;
+    if(!rows.length)return;
     h+=`<h4>${esc(grp.g)}</h4>`+rows.map(r=>`<div class="gi"><b>${esc(r[0])}</b><span class="lf">${esc(r[1])}</span><div class="ex">${esc(r[2])}</div><span class="st ${stCls(r[3])}">${esc(r[3])}</span></div>`).join('');
   });
   $('#gbody').innerHTML=h||'<p class="sub">冇符合嘅術語</p>';
@@ -2029,10 +2269,9 @@ $('#gf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   document.querySelectorAll('#gf button').forEach(x=>x.classList.toggle('on',x===b));renderGloss()});
 renderGloss();
 
-// pain point slide panel
+// ---- pain table ----
 const ps={q:'',c:'all'};
 $('#pf').innerHTML=['all'].concat(PAIN_CATS).map(c=>`<button data-c="${esc(c)}" class="${c==='all'?'on':''}">${c==='all'?'全部':esc(c)}</button>`).join('');
-const painByNode={};PAIN.forEach(p=>{painByNode[p.n]=(painByNode[p.n]||0)+1});
 function renderPain(){
   const q=ps.q;let h='',n=0;
   PAIN_CATS.forEach(cat=>{
@@ -2050,7 +2289,7 @@ function renderPain(){
 }
 function togglePain(force,query){
   const el=$('#pain');const on=force===undefined?!el.classList.contains('show'):force;
-  if(on){toggleGloss(false);toggleMx(false);hideTip(true)}
+  if(on){toggleGloss(false);toggleMx(false)}
   el.classList.toggle('show',on);
   if(on){if(query!==undefined){ps.q=String(query).toLowerCase();$('#pq').value=query}renderPain();if(query===undefined)setTimeout(()=>$('#pq').focus(),260)}
 }
@@ -2058,123 +2297,35 @@ $('#pbtn').onclick=()=>togglePain();$('#px').onclick=()=>togglePain(false);
 $('#pq').addEventListener('input',e=>{ps.q=e.target.value.trim().toLowerCase();renderPain()});
 $('#pf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ps.c=b.dataset.c;
   document.querySelectorAll('#pf button').forEach(x=>x.classList.toggle('on',x===b));renderPain()});
-$('#pbody').addEventListener('click',e=>{const b=e.target.closest('.go button');if(!b)return;
-  const id=b.dataset.n;state.open.add(id);selectNode(id);syncOpen();
-  document.querySelector(`.col[data-id="${id}"]`).scrollIntoView({inline:'center',block:'center',behavior:'smooth'});});
+$('#pbody').addEventListener('click',e=>{const b=e.target.closest('.go button');if(!b)return;togglePain(false);goTo(b.dataset.n)});
 document.addEventListener('click',e=>{const t=e.target.closest('.pk');if(t)togglePain(true,t.dataset.p)});
 renderPain();
 
-// render canvas
-const cv=$('#canvas');
-const runs=[];NODES.forEach(n=>{const lr=runs[runs.length-1];if(lr&&lr.st===n.stage)lr.ns.push(n);else runs.push({st:n.stage,ns:[n]})});
-runs.forEach(rn=>{
-  const st=META.stages.find(s=>s.id===rn.st),ns=rn.ns;
-  const el=document.createElement('section');el.className='stage';el.dataset.s=st.id;
-  el.innerHTML=`<h2>${st.id} · ${esc(st.en)}</h2><div class="zh">${esc(st.zh)}</div><div class="row"></div>`;
-  const row=el.querySelector('.row');
-  ns.forEach((n,i)=>{
-    const col=document.createElement('div');col.className='col';col.dataset.id=n.id;
-    col.innerHTML=`<button class="node" data-id="${n.id}">${icon(n.id)}<div class="nb"><div class="n">${lbl(n)}</div><div class="ti">${esc(n.t)}</div><div class="ds">${esc(n.d)}</div><div class="mx"></div>
-      <div class="meta">${n.time?`<span class="pill">⏱ ${esc(n.time)}</span>`:''}<span class="pill cnt">${n.br.length} 分支</span>${painByNode[n.id]?`<span class="pill pn">⚠ ${painByNode[n.id]}</span>`:''}</div></div></button>
-      <div class="lane">${n.br.map(b=>`<button class="chip ${b.type}" data-n="${n.id}" data-b="${b.id}">${esc(b.t)}<span class="tg">[${TAG[b.src]}]</span></button>`).join('')}</div>`;
-    row.appendChild(col);
-    if(i<ns.length-1){const a=document.createElement('div');a.className='arrow';row.appendChild(a)}
-  });
-  cv.appendChild(el);
-  // arrow between stages
-});
-const tip=$('#tip');let pinned=false,curEl=null;
-function placeTip(x,y){const w=tip.offsetWidth,h=tip.offsetHeight,vw=innerWidth,vh=innerHeight;let L=x+18,T=y+18;
-  if(L+w>vw-8)L=Math.max(8,x-w-18);if(T+h>vh-8)T=Math.max(8,vh-h-8);tip.style.left=L+'px';tip.style.top=T+'px'}
-function tipContent(el){return el.classList.contains('chip')?branchHTML(el.dataset.n,el.dataset.b):nodeHTML(el.dataset.id)}
-let docked=null,lastXY=[40,160];
-function clampTip(L,T){const w=tip.offsetWidth;return [Math.min(Math.max(L,4),Math.max(4,innerWidth-Math.min(w,120))),Math.min(Math.max(T,4),Math.max(4,innerHeight-40))]}
-const fitTip=T=>{tip.style.maxHeight=Math.max(160,innerHeight-T-12)+'px'};
-function showTip(el,x,y,pin){tip.style.maxHeight='';tip.innerHTML=(pin?'<div class="drag" id="tdrag" title="拖曳移動 · 雙擊重設位置">⠿ 拖曳移動(放低後唔會因點擊其他位置而關閉)</div><button class="btn close" id="tx" aria-label="關閉步驟詳情" title="關閉 (Esc)">×</button>':'')+tipContent(el);
-  tip.className='show'+(pin?' pin':'');lastXY=[x,y];
-  if(pin&&docked){const p=clampTip(docked.x,docked.y);tip.style.left=p[0]+'px';tip.style.top=p[1]+'px';fitTip(p[1])}else placeTip(x,y);
-  pinned=pin}
-// drag the pinned panel anywhere
-let drag=null;
-document.addEventListener('pointerdown',e=>{
-  if(!tip.classList.contains('pin'))return;
-  const h=e.target.closest('#tdrag,#tip h3');if(!h||e.target.closest('button,a'))return;
-  const r=tip.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top};
-  tip.classList.add('dragging');document.body.classList.add('nosel');e.preventDefault()});
-document.addEventListener('pointermove',e=>{if(!drag)return;
-  const p=clampTip(e.clientX-drag.dx,e.clientY-drag.dy);tip.style.left=p[0]+'px';tip.style.top=p[1]+'px';fitTip(p[1]);docked={x:p[0],y:p[1]}});
-const endDrag=()=>{if(!drag)return;drag=null;tip.classList.remove('dragging');document.body.classList.remove('nosel')};
-document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
-document.addEventListener('dblclick',e=>{if(!tip.classList.contains('pin')||!e.target.closest('#tdrag'))return;
-  docked=null;tip.style.maxHeight='';placeTip(lastXY[0],lastXY[1])});
-function hideTip(clearSel){tip.className='';tip.innerHTML='';pinned=false;curEl=null;
-  if(clearSel){state.sel=null;state.selBr=null;document.querySelectorAll('.node.sel,.chip.sel').forEach(x=>x.classList.remove('sel'))}}
-function mark(nid,bid){state.sel=nid;state.selBr=bid||null;
-  document.querySelectorAll('.node').forEach(x=>x.classList.toggle('sel',x.dataset.id===nid));
-  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',!!bid&&c.dataset.b===bid&&c.dataset.n===nid))}
-cv.addEventListener('mouseover',e=>{if(pinned)return;const el=e.target.closest('.chip,.node');if(!el||el===curEl)return;curEl=el;showTip(el,e.clientX,e.clientY,false)});
-cv.addEventListener('mousemove',e=>{if(!pinned&&curEl)placeTip(e.clientX,e.clientY)});
-cv.addEventListener('mouseout',e=>{if(pinned)return;const to=e.relatedTarget&&e.relatedTarget.closest?e.relatedTarget.closest('.chip,.node'):null;if(!to)hideTip(false)});
-cv.addEventListener('click',e=>{
-  const chip=e.target.closest('.chip');const node=e.target.closest('.node');
-  if(chip){mark(chip.dataset.n,chip.dataset.b);showTip(chip,e.clientX,e.clientY,true);return}
-  if(node){const id=node.dataset.id;
-    if(state.sel===id&&state.open.has(id)){state.open.delete(id)}else{state.open.add(id)}
-    mark(id);syncOpen();showTip(node,e.clientX,e.clientY,true);}
-});
-document.addEventListener('click',e=>{
-  if(e.target.id==='tx'){hideTip(true);return}
-  if(e.target.closest('#tip')&&!e.target.closest('.pk'))return;
-  if(e.target.closest('.node,.chip'))return;
-  if(pinned&&!docked)hideTip(true);
-});
-
-function syncOpen(){document.querySelectorAll('.col').forEach(c=>c.classList.toggle('open',state.open.has(c.dataset.id)))}
-function nodeById(id){return NODES.find(n=>n.id===id)}
-function list(a){return a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-function sec(h,body){return body?`<div><h4>${h}</h4>${body}</div>`:''}
-
-function nodeHTML(id){const n=nodeById(id);
-  return `<h3>${lbl(n)} · ${esc(n.t)} <span class="badge ${n.src}">${TAG[n.src]}</span></h3>
-   <div class="sub">${esc(n.d)}${n.time?` · 時間參考:${esc(n.time)}`:''}</div>${mxHTML(id)}
-   <div class="grid">${sec('Happy flow 做咩',list(n.what))}${sec('規則 / 門檻',list(n.rules))}${sec('系統 / 角色',list(n.sys))}${sec('接駁 (MLP6 / 上下游)',n.link?`<p>${esc(n.link)}</p>`:'')}${sec('呢步相關 Pain point',painByNode[n.id]?`<p>${PAIN.filter(p=>p.n===n.id).map(p=>`<button class="tick pk" data-p="${esc(p.r==='訪談'?p.t:p.r)}" title="${esc(p.t)}">${esc(p.r==='訪談'?'訪談:'+p.t:p.r)}</button>`).join(' ')}</p>`:'')}${sec('可展開分支',`<p>${n.br.map(b=>`<span class="tick">${esc(b.t)}</span>`).join(' ')}</p>`)}</div>`}
-function branchHTML(nid,bid){const n=nodeById(nid),b=n.br.find(x=>x.id===bid);
-  return `<h3><span class="t-${b.type}">${esc(META.types[b.type])}</span> · ${esc(b.t)} <span class="badge ${b.src}">${TAG[b.src]}</span></h3>
-   <div class="sub">喺 ${lbl(n)} ${esc(n.t)} 觸發</div>
-   <div class="grid">${sec('觸發條件',b.cond?`<p>${esc(b.cond)}</p>`:'')}${sec('流程點變 / 結果',list(b.eff))}${sec('相關 Pain point',b.pain&&b.pain.length?`<p>${b.pain.map(p=>`<button class="tick pk" data-p="${esc(p)}" title="喺 Pain point 表搵">${esc(p)}</button>`).join('')}</p>`:'')}${sec('適用產品',b.prod&&b.prod.length?`<p>${esc(b.prod.join(' / '))}</p>`:'')}${sec('備註 / 設計觀察',b.note?`<p>${esc(b.note)}</p>`:'')}</div>`}
-// keyboard / cross-link selection: highlight + pin tip under the node once scrolled into view
-function selectNode(id){mark(id);hideTip(false);
-  setTimeout(()=>{const el=document.querySelector(`.node[data-id="${id}"]`);if(!el||state.sel!==id)return;const r=el.getBoundingClientRect();showTip(el,r.left,r.bottom-10,true)},380)}
-function closeDrawer(){hideTip(true)}
-
-
-// ---- 產品 × 渠道 矩陣 ----
+// ---- product × channel matrix ----
 function branchOk(b){
   if(b.ch&&b.ch!==state.ch)return false;
   const r=state.row?MX.R[state.row]:null;if(!r||!b.prod||!b.prod.length)return true;
   return b.prod.some(t=>t==='all'||(t==='Fund'&&r.fam==='Fund')||(t==='ELN'&&r.fam==='ELN')||(t==='CorpBond'&&r.fam==='Bond'&&r.sub==='private')||(t==='RetailBond'&&r.fam!=='Fund'&&r.fam!=='ELN'&&!(r.fam==='Bond'&&r.sub==='private')))}
 const isC=id=>/^c\d+$/.test(id);
-// 未揀產品時:按渠道彙總所有產品;全部一致就顯示該狀態,否則「視產品而定」
 function aggCell(ch,sid){const cnt={m:0,c:0,x:0};const notes=new Set();
   MX.rows.forEach(r=>{const c=MX.cell(r.id,ch,sid);cnt[c.s]++;notes.add(c.t)});
-  const kinds=['m','c','x'].filter(k=>cnt[k]>0);
-  return kinds.length===1?{s:kinds[0],t:notes.size===1?[...notes][0]:'',all:true,cnt}:{s:'mix',t:'',all:false,cnt}}
+  const ks=['m','c','x'].filter(k=>cnt[k]>0);
+  return ks.length===1?{s:ks[0],t:notes.size===1?[...notes][0]:'',all:true,cnt}:{s:'mix',t:'',all:false,cnt}}
 function cellFor(id){return state.row?MX.cell(state.row,state.ch,id):aggCell(state.ch,id)}
 function mxHTML(id){if(!isC(id))return '';const c=cellFor(id);
   if(state.row){const r=MX.R[state.row];return `<div class="mxs ms-${c.s}"><b>${esc(MX.label(r))} · ${state.ch}</b>:${MX.stateName[c.s]}${c.t?`<br>${esc(c.t)}`:''}</div>`}
   if(c.s==='mix')return `<div class="mxs ms-mix"><b>全部產品 · ${state.ch}</b>:視產品而定(Must ${c.cnt.m} / Conditional ${c.cnt.c} / Skip ${c.cnt.x} 個產品類別)<br>揀「產品」下拉睇個別產品。</div>`;
   return `<div class="mxs ms-${c.s}"><b>全部產品 · ${state.ch}</b>:${MX.stateName[c.s]}(所有產品一致)${c.t?`<br>${esc(c.t)}`:''}</div>`}
 function applyMatrix(){
-  const rid=state.row,ch=state.ch;
   const tot={m:0,c:0,x:0,mix:0};
-  document.querySelectorAll('.node').forEach(nd=>{const id=nd.dataset.id,slot=nd.querySelector('.mx');
-    if(!isC(id)){nd.removeAttribute('data-ms');slot.className='mx';slot.textContent='';return}
-    const c=cellFor(id);nd.dataset.ms=c.s;tot[c.s]++;slot.className='mx on';
+  NODES.forEach(n=>{const d=el(byId[n.id]),slot=d.querySelector('.mx');
+    if(!isC(n.id)){d.removeAttribute('data-ms');slot.className='mx';slot.textContent='';return}
+    const c=cellFor(n.id);d.dataset.ms=c.s;tot[c.s]++;slot.className='mx on';
     slot.innerHTML=c.s==='mix'?'<b>視產品而定</b>':`<b>${MX.stateName[c.s].split(' ')[0]}</b>${c.t?' · '+esc(c.t):''}`});
-  const sm=$('#mxsum');
-  sm.innerHTML=`<span class="lg lg-m">Must ${tot.m}</span><span class="lg lg-c">Conditional ${tot.c}</span><span class="lg lg-x">Skip ${tot.x}</span>${rid?'':`<span class="lg lg-mix">視產品而定 ${tot.mix}</span>`}`;
-  applyFilter();hideTip(true);
+  $('#mxsum').innerHTML=`<span class="lg lg-m">Must ${tot.m}</span><span class="lg lg-c">Conditional ${tot.c}</span><span class="lg lg-x">Skip ${tot.x}</span>${state.row?'':`<span class="lg lg-mix">視產品而定 ${tot.mix}</span>`}`;
+  layout();refreshPanel();
 }
+function refreshPanel(){if(sel&&$('#panel').classList.contains('on'))$('#pc').innerHTML=detail(byId[sel])}
 function buildMxTable(){
   const stc={1:'#6fcf4f',2:'#2f9e2f',3:'#3cc7b0',4:'#6c63e8'};
   let h='<table id="mxt"><thead><tr><th class="c0">Product</th><th class="c1">Channel</th>'+MX.steps.map((s,i)=>`<th style="border-top:6px solid ${stc[s.st]}" title="STEP ${i+1}">${i+1}. ${esc(s.t)}</th>`).join('')+'</tr></thead><tbody>';
@@ -2186,53 +2337,57 @@ function buildMxTable(){
 }
 let mxBuilt=false;
 function toggleMx(force){const el=$('#mx');const on=force===undefined?!el.classList.contains('show'):force;
-  if(on){toggleGloss(false);$('#pain').classList.remove('show');hideTip(true);if(!mxBuilt){buildMxTable();mxBuilt=true}}
+  if(on){toggleGloss(false);$('#pain').classList.remove('show');if(!mxBuilt){buildMxTable();mxBuilt=true}}
   el.classList.toggle('show',on)}
 $('#mbtn').onclick=()=>toggleMx();$('#mxx').onclick=()=>toggleMx(false);
 $('#mxwrap').addEventListener('click',e=>{const td=e.target.closest('td[data-r]');if(!td)return;
   state.row=td.dataset.r;state.ch=td.dataset.ch;$('#prodSel').value=state.row;$('#chSel').value=state.ch;
-  applyMatrix();toggleMx(false);const id=td.dataset.s;state.open.add(id);syncOpen();selectNode(id);
-  document.querySelector(`.col[data-id="${id}"]`).scrollIntoView({inline:'center',block:'center',behavior:'smooth'})});
+  toggleMx(false);applyMatrix();goTo(td.dataset.s)});
 
-function applyFilter(){
+// ---- search + product dim ----
+function text(t){if(t.kind==='root')return'';if(t.kind==='stage')return (t.data.en+' '+t.data.zh).toLowerCase();const n=t.data;
+  return [t.kind==='step'?lbl(n):'',n.t,n.d,n.cond,...(n.what||[]),...(n.rules||[]),...(n.eff||[]),...(n.pain||[]),n.note,...(n.sys||[])].join(' ').toLowerCase()}
+function applyDim(){
   const q=state.q;
-  document.querySelectorAll('.chip').forEach(c=>{
-    const n=nodeById(c.dataset.n),b=n.br.find(x=>x.id===c.dataset.b);
-    const typeOk=state.types.has(b.type);
-    const prodOk=branchOk(b);
-    c.classList.toggle('hide',!typeOk);
-    let match=true;
-    if(q){const hay=(b.t+' '+(b.cond||'')+' '+(b.eff||[]).join(' ')+' '+(b.pain||[]).join(' ')+' '+(b.note||'')).toLowerCase();match=hay.includes(q)}
-    c.classList.toggle('dim',!(prodOk&&match));
-    if(q&&match&&typeOk)state.open.add(n.id);
+  Object.entries(els).forEach(([id,d])=>{
+    const t=byId[id];
+    if(t.kind==='br')d.classList.toggle('na',!branchOk(t.data));
+    if(!q){d.classList.remove('dim','hit');return}
+    const hit=text(t).includes(q);
+    const sub=(function any(n){return kids(n).some(c=>text(c).includes(q)||any(c))})(t);
+    d.classList.toggle('hit',hit);d.classList.toggle('dim',!hit&&!sub&&t.kind!=='root');
   });
-  syncOpen();
 }
 
+// ---- keyboard ----
 document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]'))return;
   if(e.key==='Escape'){
-    const openMenu=headerMenus.find(menu=>menu.open);
-    if(openMenu){openMenu.open=false;openMenu.querySelector('summary').focus();e.preventDefault();return}
+    const om=headerMenus.find(m=>m.open);
+    if(om){om.open=false;om.querySelector('summary').focus();e.preventDefault();return}
+    if($('#mx').classList.contains('show')){toggleMx(false);return}
+    if($('#pain').classList.contains('show')){togglePain(false);if(e.target.matches('input'))e.target.blur();return}
+    if($('#gloss').classList.contains('show')){toggleGloss(false);if(e.target.matches('input'))e.target.blur();return}
+    if($('#panel').classList.contains('on')){closeP();return}
+    return;
   }
-  if(e.target.closest('header')&&e.key.startsWith('Arrow'))return;
-  if(e.key==='Escape'){if($('#mx').classList.contains('show')){toggleMx(false);return}if(pinned){hideTip(true);return}if($('#pain').classList.contains('show')){togglePain(false);if(e.target.matches('input'))e.target.blur()}else if($('#gloss').classList.contains('show')){toggleGloss(false);if(e.target.matches('input'))e.target.blur()}else closeDrawer();return}
   if(e.target.matches('input,select'))return;
-  if((e.key==='m'||e.key==='M')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){toggleMx();e.preventDefault();return}
-  if((e.key==='p'||e.key==='P')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){togglePain();e.preventDefault();return}
-  if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){toggleGloss();e.preventDefault();return}
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'||((e.key==='ArrowDown'||e.key==='ArrowUp')&&state.sel)){
-    const i=NODES.findIndex(n=>n.id===state.sel);const fw=e.key==='ArrowRight'||e.key==='ArrowDown';
-    const j=Math.max(0,Math.min(NODES.length-1,(i<0?0:i+(fw?1:-1))));
-    const n=NODES[j];state.open.add(n.id);selectNode(n.id);syncOpen();
-    document.querySelector(`.col[data-id="${n.id}"]`).scrollIntoView({inline:'center',block:'center',behavior:'smooth'});
-    e.preventDefault();
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const key=e.key.toLowerCase();
+  if(key==='m'){toggleMx();e.preventDefault();return}
+  if(key==='p'){togglePain();e.preventDefault();return}
+  if(key==='g'){toggleGloss();e.preventDefault();return}
+  if(key==='f'){fit();e.preventDefault();return}
+  if(e.key.startsWith('Arrow')){
+    const cur=sel?(byId[sel].kind==='br'?byId[sel].parent.id:sel):null;
+    const i=NODES.findIndex(n=>n.id===cur);const fw=e.key==='ArrowRight'||e.key==='ArrowDown';
+    const j=i<0?0:Math.max(0,Math.min(NODES.length-1,i+(fw?1:-1)));
+    goTo(NODES[j].id);e.preventDefault();
   }
 });
-setLayout(window.__lay==='h'?'h':'v');
+
 applyMatrix();
 })();
-
 </script>
 </body>
 </html>
