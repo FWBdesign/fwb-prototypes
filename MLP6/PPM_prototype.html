@@ -718,8 +718,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .patch{position:absolute;pointer-events:none;overflow:hidden;z-index:1}
 .patch .pt{position:absolute;left:0;white-space:nowrap;line-height:1;font-family:"Noto Sans TC","PingFang TC",sans-serif}
 .pchar{position:absolute;pointer-events:none;z-index:1;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.1);overflow:hidden;font-family:"Noto Sans TC","PingFang TC",sans-serif}
-.pchar .hd{height:45.5px;display:flex;align-items:center;padding-left:15.5px;font-weight:700;border-bottom:1px solid #eee}
-.pchar .bd{background:#fafafa;position:absolute;left:0;right:0;top:45.5px;bottom:0}
+.pchar .hd{height:45.5px;padding-left:15px;font-weight:700;line-height:1}
+.pchar .bd{background:#fff;position:absolute;left:0;right:0;top:45.5px;bottom:0}
 .pchar .r{position:absolute;left:11.5px;right:10px;display:flex;line-height:1}
 .pchar .r span:first-child{flex:1;color:#6a6a6a}.pchar .r span:not(:first-child){width:67px;text-align:right;color:#111}
 .pchar .r.h span:not(:first-child){color:#333}
@@ -1233,7 +1233,7 @@ function renderPatch(k,host,ox,oy){
   const M=PMOVE[k];if(M)add(M.x,M.y,M.w,M.h,`background:url(${IMG[k]}) ${-(M.x+M.dx-96)}px ${-(M.y-176)}px/1344px auto no-repeat`);
   const C=PCHAR[k];if(C){const d=document.createElement('div'),z=C.sc;d.className='pchar';d.style.cssText=`left:${C.x-ox}px;top:${C.y-oy}px;width:${C.w}px;height:${C.h}px`;
     const rows=[['平均存續期 (年)','0.44','1.22'],['平均淨費用比率 (%)','0.27','0.00'],['過去12個月平均收益率 (%)','2.60','0.84']];
-    d.innerHTML=`<div class="hd" style="font-size:${15.3*z}px;height:${45.5*z}px">投資組合特徵</div><div class="bd" style="top:${45.5*z}px"><div class="r h" style="top:${16*z}px;font-size:${11.5*z}px"><span></span><span>現時</span><span>基準</span></div>`+
+    d.innerHTML=`<div class="hd" style="font-size:${15*z}px;height:${45.5*z}px;padding-top:${(15-INK*15)*z}px;padding-left:${15*z}px">投資組合特徵</div><div class="bd" style="top:${45.5*z}px"><div class="r h" style="top:${16*z}px;font-size:${11.5*z}px"><span></span><span>現時</span><span>基準</span></div>`+
       rows.map((r,i)=>`<div class="r" style="top:${(36+19.6*i)*z}px;font-size:${12*z}px"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span></div>`).join('')+'</div>';
     host.appendChild(d)}
 }
