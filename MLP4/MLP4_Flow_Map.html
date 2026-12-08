@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{const t=localStorage.getItem("mlp4-theme");if(t)document.documentElement.dataset.theme=t;else if(t===null)document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MLP4 投資銷售流程 As-Is · Mindmap</title>
+<title>MLP4 投資銷售流程 · Mindmap</title>
 <style>
 
 :root{
@@ -307,17 +307,42 @@ html,body{overflow:hidden}
 .mn.step:not([data-ms]){background:var(--panel);border-color:transparent}
 #zoom{position:absolute;left:14px;bottom:14px;display:flex;gap:6px;z-index:3}
 #zoom .btn{min-width:36px}
+
+/* As-Is / To-Be switch (2026-12-08) */
+.title-l{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--soft)}
+.seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--mute);padding:3px 12px;border-radius:6px;cursor:pointer}
+.seg button.on{background:var(--panel);color:var(--trunk);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+body.tobe .asis-only{display:none!important}
+.mn.step.tb{background:var(--panel);border-color:var(--trunk);border-style:solid}
+.mn.grp{padding:6px 11px;max-width:300px;font-size:14px;border-left-width:5px}
+.mn.grp .ty{display:block;font-size:11.5px;font-weight:600;color:var(--mute)}
+.mn.grp b{display:block;font-weight:600;line-height:1.3}
+.mn.grp .gl{display:block;font-size:12.5px;color:var(--mute);line-height:1.45;margin-top:2px}
+#panel .gw{margin:6px 0 10px}#panel .gw ul{margin:2px 0 0}
+#panel .rk{font-size:12.5px;color:var(--mute);margin:6px 0 2px}
+.pi .pt.pk{cursor:pointer}
+
+.mn.grp .mx{display:none}
+.mn.grp .mx.on{display:block;font-size:12.5px;margin-top:3px;line-height:1.35}
+.mn.grp[data-ms="m"]{background:var(--mu-bg);border-color:var(--mu-bd)}
+.mn.grp[data-ms="c"]{background:var(--mc-bg);border-color:var(--mc-bd);border-style:dashed}
+.mn.grp[data-ms="x"]{background:var(--mx-bg);border-color:var(--mx-bd);border-style:dotted;opacity:.42;filter:grayscale(1)}
+.mn.grp[data-ms="x"]:hover{opacity:.85}
+.mn.grp[data-ms="mix"]{border-style:dashed}
+.mn.grp .gl i{font-style:normal;font-weight:600;color:var(--ink)}
+.mxsum .inf2{font-size:12.5px;color:var(--mute);align-self:center}
 </style>
 </head>
 <body>
 <header>
   <div class="title-row">
-    <h1>MLP4 投資銷售流程 As-Is <span class="sub" style="font-weight:400">· Mindmap 版</span></h1>
+    <div class="title-l"><h1>MLP4 投資銷售流程 <span id="modeT">As-Is</span> <span class="sub" style="font-weight:400">· Mindmap 版</span></h1><div class="seg" id="modeSeg" role="group" aria-label="切換流程"><button data-m="asis">As-Is</button><button data-m="tobe">To-Be</button></div></div>
     <div class="header-actions">
       <details class="header-menu">
         <summary>參考資料</summary>
         <div class="menu-panel">
-          <button class="btn" id="mbtn" title="產品 × 渠道矩陣 (M)">產品矩陣</button>
+          <button class="btn asis-only" id="mbtn" title="產品 × 渠道矩陣 (M)">產品矩陣</button>
           <button class="btn" id="pbtn" title="Pain point 表 (P)">Pain points</button>
           <button class="btn" id="gbtn" title="術語表 (G)">術語表</button>
           <button class="btn" id="sourcesBtn">資料來源</button>
@@ -346,14 +371,14 @@ html,body{overflow:hidden}
   </div>
   <dialog id="help" aria-labelledby="helpTitle">
     <h2 id="helpTitle">操作說明</h2>
-    <p>點節點睇詳情;節點右邊嘅數字 / − 掣展開或收起分支。拖曳空白位置移動畫面,滾輪縮放。</p>
+    <p>頂部 As-Is / To-Be 掣切換流程。點節點睇詳情;節點右邊嘅數字 / − 掣展開或收起分支。拖曳空白位置移動畫面,滾輪縮放。</p>
     <p><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> 切換步驟 · <kbd>F</kbd> 置中 · <kbd>M</kbd> 產品矩陣 · <kbd>G</kbd> 術語表 · <kbd>P</kbd> Pain points · <kbd>Esc</kbd> 關閉</p>
     <form method="dialog"><button class="btn close" aria-label="關閉操作說明" autofocus>×</button></form>
   </dialog>
   <dialog id="sources" aria-labelledby="sourcesTitle">
     <h2 id="sourcesTitle">資料來源</h2>
     <p id="sourceNotes"></p>
-    <p><span class="badge src">來源</span> 取自 as-is / pain point / slide<br><span class="badge inf">推論</span> 由助理推論<br><span class="badge ver">待核實</span> 待同事或原 slide 確認</p>
+    <p><span class="badge src">來源</span> 取自 as-is / slide / To-Be Figma<br><span class="badge inf">推論</span> 由助理推論<br><span class="badge ver">待核實</span> 待同事或原 slide 確認</p>
     <p>流程摘要來源為產品表，顏色由助理判讀。「表外」步驟不適用。</p>
     <form method="dialog"><button class="btn close" aria-label="關閉資料來源" autofocus>×</button></form>
   </dialog>
@@ -365,7 +390,7 @@ html,body{overflow:hidden}
   <aside id="panel" aria-label="詳情"><button class="btn close" id="dx" aria-label="關閉詳情">×</button><div id="pc"></div></aside>
 </div>
 <aside id="gloss" aria-label="術語表"><div class="gh"><h3>術語表 Glossary <button class="btn close" id="gx" aria-label="關閉術語表" title="關閉 (Esc)">×</button></h3><input type="search" id="gq" placeholder="搜尋縮寫 / 全寫 / 解釋"><div class="gf" id="gf"></div></div><div id="gbody"></div></aside>
-<aside id="pain" aria-label="Pain point 表"><div class="gh"><h3><span>Pain point 表 <span class="sub" id="pcnt"></span></span> <button class="btn close" id="px" aria-label="關閉Pain points" title="關閉 (Esc)">×</button></h3><div class="note">取自 Investment_Flow_PainPoint.pdf。「原文建議」= 文件記錄嘅方向,唔等於已決定方案;「相關步驟」係我對應落 flow map 嘅 mapping(推論)。</div><input type="search" id="pq" placeholder="搜尋 ticket # / 關鍵字(例:#586、QIP、ELN)"><div class="gf" id="pf"></div></div><div id="pbody"></div></aside>
+<aside id="pain" aria-label="Pain point 表"><div class="gh"><h3><span>Pain point 表 <span class="sub" id="pcnt"></span></span> <button class="btn close" id="px" aria-label="關閉Pain points" title="關閉 (Esc)">×</button></h3><div class="note">取自 Figma「RM To-be User Journey Mapping」To-Be 痛點(2026-12-08)。To-Be 視圖按 Figma 原位置;As-Is 視圖嘅「相關步驟」係助理對應(推論)。</div><input type="search" id="pq" placeholder="搜尋關鍵字(例:QIP、ELN、錄音)"><div class="gf" id="pf"></div></div><div id="pbody"></div></aside>
 <div id="mx" role="dialog" aria-label="產品矩陣"><div class="mh"><b>產品 × 渠道 × 步驟 矩陣</b><span class="lg lg-m">Must 必做</span><span class="lg lg-c">Conditional 視條件</span><span class="lg lg-x">Skip 跳過</span><span class="sub">★ Complex product · ◆ Structured product(需衍生工具知識)· 「被切」= 原圖文字被截斷 · 點擊 cell → 套用到 flow map</span><button class="btn close" id="mxx" aria-label="關閉產品矩陣" title="關閉 (Esc)">×</button></div><div id="mxwrap"></div></div>
 
 <script>
@@ -422,123 +447,14 @@ const GLOSS=[
 ['TTS','—','暫冇足夠上下文推斷','待查證'],['FMS','—','暫冇足夠上下文推斷','待查證'],['IA','—','暫冇足夠上下文推斷','待查證'],['IPM','—','暫冇足夠上下文推斷','待查證']]}
 ];
 
-const PAIN_CATS=['QIP / TAQ','客戶資格 / 賬戶','產品資料 / 介紹','基金多產品 / 轉換','產品別流程','表格 / 錄音 / 設備','系統 / 批核'];
-// r=ref  c=category  n=相關步驟(Claude mapping,推論)  t=title  d=原文重點  s=原文提及嘅方向/建議  v=待驗證
-const PAIN=[
-{r:'#1894',c:'QIP / TAQ',n:'p0',t:'QIP Phase II 改善(Q2–Q9,舊版 2023 起)',
- d:['Q1 健康狀況:定義不清;RM 唔可以問,只可觀察表徵(參考他行做法)','Q2 收入 >$12 萬或投資資產 >$36 萬;Q3–4 資產類答案同開戶(AOP)資料唔一致,例:超高資產客自報低收入,QIP 過唔到','Q5 與 Q6 重疊(Q6 會 override Q5),Q5 好籠統;Q7 年期應為範圍,問題「平均投資年期」同答案「最長 X 年」唔對應','Q8 字眼過長、冇提實際回報率;Q9 各產品經驗表係 BoC 獨有,唔應要客戶記 3 年內交易次數','大部分 QIP 經 CC 或 MBK 做,冇人會喺非銷售 / 分行做;QIP 一律要錄音(所有銀行適用);Chi / Eng 意思對唔上'],
- s:'財務問題應保持隨意,資產類可較模糊(TAQ / KYC 再深入);完成 QIP 後發 SMS 確認(索取實體副本除外);考慮對 customer-facing flow 做 end-user interview'},
-{r:'#1895',c:'QIP / TAQ',n:'p0',t:'65 歲客戶要重做 QIP',
- d:['合資格客戶只需 review 並確認 Part 1,但 Part 2 仍要重做(分行同 online 一樣)','Online QIP 到期日唔會跟住變(原文話屬正常)'],s:''},
-{r:'#1750',c:'QIP / TAQ',n:'p0',t:'要提前提醒客戶重做 QIP(65 歲)',
- d:['客戶 64 歲 11 個月先做 QIP,轉 65 歲後又要重做'],s:'系統 trigger 提前到 65 歲前;經多個數碼渠道提醒客戶,並由 RM 以 call lead 跟進'},
-{r:'訪談',c:'QIP / TAQ',n:'c18',t:'延遲直聯時 QIP 過期 → 直聯中斷',d:['延遲直聯期間如 QIP 到期,直聯會被中斷'],s:'RM 建議提前做 QIP 到期提醒'},
-{r:'#1473',c:'QIP / TAQ',n:'c4',t:'65 歲客戶要重做 TAQ,系統強制同一投資選項',
- d:['客戶揀兩隻唔同產品,系統強制佢揀同一個投資選項,原文形容為「ridiculous」'],s:''},
-{r:'#1666',c:'QIP / TAQ',n:'c4',t:'延續 Phone deal 嘅 SMP 流程要重做 TAQ',
- d:['可延續 Phone deal SMP flow,但需重做 TAQ','修改 TAQ 內容要批核(投資目的 A>B)'],s:''},
-{r:'#2104',c:'QIP / TAQ',n:'c5',t:'多產品類型同時購買(參考他行)',
- d:['例子:ELI+SD、Fund+ELI、Fund+Bond(原文另註「find interview record」)','修改 TAQ 唔應該要任何解釋'],s:''},
-{r:'B4',c:'QIP / TAQ',n:'c4',t:'30 日內重做 TAQ 要批核',
- d:['不現實,同交易頻率唔配(參考他行);系統亦可能偵測唔到 30 日 TAQ 而唔提醒','產品已介紹但未購買,流程會變「incomplete」'],s:'加「停止 TAQ flow」選項;呢個情況豁免重做 TAQ;原文亦提到要睇返原始文件點解咁嚴'},
-{r:'B6',c:'QIP / TAQ',n:'c4',t:'債券 + 基金合併購買:TAQ Q2 年期顯示衝突',
- d:['基金通常 >1 年,ELI <1 年,TAQ 無法同時顯示兩者','As-is product matrix 係「等於或少於 1 年」,同問題 / 答案字眼唔對應'],s:'改用範圍,配合最合適嘅產品推薦清單'},
-{r:'B7',c:'QIP / TAQ',n:'c14',t:'ELI 年期及冷靜期',
- d:['ELI 唔會有 >1 年;>1 年 ELI 是否要 PICOP / 售後冷靜期(原文以疑問句提出)','提及 5 日內可按原值減市場調整提取(規則有,但冇實施)'],s:'原文指實際上做得到,但要避免客戶因所謂「冷靜期」蝕錢而混淆',v:'原文帶問號,規則待核實'},
+// To-be 痛點:取自 Figma MLP 4 - Investment Journey「RM To-be User Journey Mapping」(2026-12-08)
+// c=To-Be 步驟  n2=To-Be 步驟 id(Figma 原位置)  n=As-Is 相關步驟(助理對應,推論)  t=標題  d=內容
+const PAIN_CATS=["售前準備", "合適性評估", "產品清單及介紹", "選擇交易賬戶", "風險集中度評估及認購產品資料輸入", "認購資料補充及附加客戶聲明補充", "產品認購確認", "售後跟進"];
+const PAIN=[{"r": "P01", "c": "售前準備", "n2": "t1", "n": "c1", "t": "賬戶組合", "d": ["選擇聯名賬戶進行交易時，無法確認所有原有客戶的身份"]}, {"r": "P02", "c": "售前準備", "n2": "t1", "n": "c2", "t": "MPI 狀態", "d": ["MPI 狀態只計算 BoC 內的資產，不包含Off-us資產和聯名資產 (8 億以上的資產)", "RM 需要依照手動流程透過「申請建立MPI 表格」進行申請", "MPI 狀態於翌日才同步，同日交易須額外審批"]}, {"r": "P03", "c": "售前準備", "n2": "t1", "n": "p0", "t": "QIP", "d": ["QIP 到期缺乏預先提醒，直聯交易時才發現流程受阻", "客戶年滿 65 歲須重新完成 QIP，但缺乏到齡前的 QIP 重做提示，RM未能預先提醒客戶。即使在接近 65 歲時剛完成 QIP (例如 64 歲 11 個月)，仍需要重做QIP"]}, {"r": "P04", "c": "售前準備", "n2": "t1", "n": "c2", "t": "電話辦理", "d": ["SMP電話辦理投資產品，無法提示RM/ 自動檢查客戶是否可以進行電話交易"]}, {"r": "P05", "c": "售前準備", "n2": "t1", "n": "c1", "t": "延續流程", "d": ["客戶如延續銷售流程時，須按相隔時間處理補充聲明或重做流程。", "延續流程須補充《是次交易是延續日前的銷售流程》聲明；超過 7 天則須重做 SMP流程"]}, {"r": "P06", "c": "合適性評估", "n2": "t2", "n": "c4", "t": "TAQ 配合跨產品認購", "d": ["TAQ 投資年期選項限制跨產品購買清單，難以配合多類產品認購需求", "客戶可能於同一流程認購不同類型產品，但 TAQ 第 2 題的投資年期設定限制產品展示", "基金通常涉及一年以上、ELI 涉及一年以下的情境為例，目前未能同時展示兩類產品"]}, {"r": "P07", "c": "合適性評估", "n2": "t2", "n": "c4", "t": "更改 TAQ", "d": ["如需修改 TAQ 內容，例如將投資目的由 A 改為 B，則須另行審批及須重新流程", "30 天內重做 TAQ 須另行審批"]}, {"r": "P08", "c": "產品清單及介紹", "n2": "t3", "n": "c5", "t": "自行提出", "d": ["如客戶自行提出產品，RM 仍需嘗試介紹Alternative產品，但客戶拒絕時可只介紹指定產品，以純執行方式處理", "系統容許客戶拒絕Alternative產品流程，但因需額外審批及分行實務上不鼓勵採用，因此使用率偏低"]}, {"r": "P09", "c": "產品清單及介紹", "n2": "t3", "n": "c5", "t": "指定產品痛點", "d": ["ELI: 現有 ELI 產品未提供一年以上的到期年期選項", "ELN 單筆交易可能耗時半天至一天，流程涉及 FinIQ 報價、Dummy SMP、等待 PB 提供產品代碼，再返回 SMP 完成。交易期間亦須離開 SMP 查閱開船情況", "CD 銷售流程複雜，涉及 SMP、錄音、WTS 輸入及覆核，需輸入多個不易記的代碼。如非經常辦理，RM 及覆核人員均容易忘記操作步驟", "CLI: 多數前線人員 (包括 BSM) 未熟悉 CLI 流程，因此傾向直接轉介至 FX Hub。現有錄音話術未能配合 CLI 交易期間的動態價格變化，增加執行困難"]}, {"r": "P10", "c": "產品清單及介紹", "n2": "t3", "n": "c6", "t": "產品介紹", "d": ["產品介紹計時缺乏即時提示，切換頁面會重新計時", "系統未顯示已用介紹時間，RM 須點擊「完成介紹」後才知道是否符合最低時間要求"]}, {"r": "P11", "c": "產品清單及介紹", "n2": "t3", "n": "c7", "t": "產品資料及文件", "d": ["SMP 未能集中提供所需表格、產品文件及交易資訊", "文件分類及入口不直觀，SD 文件存放於 L-notes 的基金資料夾、部分 FFI 文件僅存於 L-notes", "基金資料另需透過 Morningstar 的「市場動態」查找，前線需熟悉不同入口才能取得所需資訊", "查閱 Morningstar 基金資料時會跳轉至 L-notes，相關內容亦未必能直接匯入電郵發送予客戶，增加產品介紹及資料轉發的操作負擔", "OCRM 目前僅顯示 SD 的到期日、投資金額及已收取利息，未提供產品代碼及佣金資料"]}, {"r": "P12", "c": "產品清單及介紹", "n2": "t3", "n": "c5", "t": "基金轉換與認購", "d": ["2025 年 5 月版，SMP 只支援同一流程中轉換並加購同一基金，例如 A 轉至 B 並加購 B，或 A 轉至 B＋C 並加購 C", "常見情況: 將 A 轉至 B，同時認購另一基金 C，現在未能於同一流程完成", "流程過早選定「基金轉換」或「基金認購」，未能配合客戶決策過程，系統無法返回修改"]}, {"r": "P13", "c": "產品清單及介紹", "n2": "t3", "n": "c12", "t": "多隻基金認購", "d": ["客戶一次認購多隻基金時，透過表格完成"]}, {"r": "P14", "c": "選擇交易賬戶", "n2": "t4", "n": "c8", "t": "交易賬戶", "d": ["若交易帳戶沒有相連結算帳戶，SMP無法進入下一頁，需從WTS新增帳戶", "結算賬戶通常在交易確認後選擇", "情況包括缺少交易所需的外幣賬戶，或 63 投資賬戶未啟用相關產品"]}, {"r": "P15", "c": "選擇交易賬戶", "n2": "t4", "n": "c8", "t": "頻繁或短期基金交易", "d": ["SMP 已支援頻繁／短期交易，並會顯示提示，交易仍涉及聲明錄音/提供原因/後續覆核", "RM對贖回及頻繁/短期交易應否經 SMP 處理有不同理解：部分 RM 先於 OCRM 查核，再填表及透過 WTS 直聯處理；部分則一律先經 SMP 識別頻繁／短期交易", "RM 須另到 OCRM 查閱過去 6 個月交易紀錄；相關處理亦涉及整理交易及損益 Excel，資料未能於 SMP 集中查閱", "贖回僅提供Paper form流程"]}, {"r": "P16", "c": "風險集中度評估及認購產品資料輸入", "n2": "t5", "n": "c13", "t": "基金轉換與認購", "d": ["同一基金認購或轉換如分開兩個流程處理，系統未能將交易一併納入資產集中風險計算"]}, {"r": "P17", "c": "風險集中度評估及認購產品資料輸入", "n2": "t5", "n": "c12", "t": "輸入認購金額", "d": ["客戶於認購產品資料輸入後，如欲調整投資金額時，系統未能返回，須重新流程"]}, {"r": "P18", "c": "風險集中度評估及認購產品資料輸入", "n2": "t5", "n": "c12", "t": "推介原因", "d": ["自由文字欄位依賴範本，難以兼顧填寫效率及個案針對性", "RM 通常從 KMP 或個人 Y-drive 複製範本填寫「推介原因」等欄位。", "為免特殊個案引起額外合規查核，傾向使用較籠統的內容，但亦可能被 BRCM 指出欠缺針對性"]}, {"r": "P19", "c": "風險集中度評估及認購產品資料輸入", "n2": "t5", "n": "c12", "t": "基金交易資料", "d": ["OCRM 交易紀錄未能按個別基金整理，難以查找相關交易", "基金派息紀錄無法查閱", "未能直接查閱各基金公司的贖回交易截止時間"]}, {"r": "P20", "c": "認購資料補充及附加客戶聲明補充", "n2": "t6", "n": "c16", "t": "錄音", "d": ["電話交易錄音話術需人手整理，準備時間長且容易讀錯", "如客戶近期已完成交易 (網上自行認購)，面對面 SMP 流程仍只提供完整錄音，未能採用簡易錄音", "簡易錄音的適用條件/指引不清晰/節省時間有限；亦顧慮較易受 BRCM 查核，因此不傾向使用"]}, {"r": "P21", "c": "產品認購確認", "n2": "t7", "n": "c17", "t": "未完成流程", "d": ["RM 未點擊最後的「完成」按鈕便意外關閉分頁時，整個 SMP 流程會遺失"]}, {"r": "P22", "c": "產品認購確認", "n2": "t7", "n": "c17", "t": "系統閒置", "d": ["SMP閒置 90 分鐘後會自動登出，登出後須重新執行此流程", "自動登出前沒有任何警告"]}, {"r": "P23", "c": "產品認購確認", "n2": "t7", "n": "c17", "t": "簽名", "d": ["電子簽名板可靠性不足，部分 RM 因而每次直接列印認購表格供客戶簽署"]}, {"r": "P24", "c": "產品認購確認", "n2": "t7", "n": "c17", "t": "轉介", "d": ["轉介後無法直接查閱個案狀態，須致電接收轉介的同事確認進度", "實際操作多直接轉介予指定職員，而非交由團隊主管重新分配"]}, {"r": "P25", "c": "售後跟進", "n2": "t8", "n": "c18", "t": "基金交易轉帳", "d": ["基金交易可能需多次拉卡，最多達 4 次，增加重複操作時間", "推測部分交易涉及 WTS 操作，可能是造成流程重複拉卡的原因；例如大額交易可能須於 WTS 辦理轉帳，並受防詐騙措施限制，實際情況仍需核實"]}, {"r": "P26", "c": "售後跟進", "n2": "t8", "n": "c20", "t": "自行提出", "d": ["整體審批層級降低: 客戶自行提出流程降低審批後只需 BM 審批 (1/2分)，增加RM採用流程的意欲"]}];
+const BR2G={"b1e": "t1g0", "b1a": "t1g2", "b1c": "t1g2", "b1b": "t1g3", "b2a": "t1g3", "b2b": "t1g3", "b2e": "t1g4", "b1d": "t1g4", "b3b": "t1g4", "b3x": "t1g4", "b2c": "t1g5", "b4a": "t2g0", "b4e": "t2g0", "b5a": "t3g0", "b5b": "t3g0", "b5c": "t3g0", "b5d": "t3g0", "b5e": "t3g0", "b5f": "t3g0", "b5h": "t3g0", "b3c": "t3g0", "b4b": "t3g0", "b6c": "t3g1", "b3a": "t4g0", "b5g": "t4g0", "b8b": "t4g0", "b10a": "t5g1", "b10b": "t5g1", "b9a": "t5g2", "bq15a": "t6g1", "bq15b": "t6g1", "bq15c": "t6g1", "bq15d": "t6g1", "bq15e": "t6g1", "bq15f": "t6g1", "bq15g": "t6g1", "b9x": "t6g2", "b11a": "t6g2", "b15a": "t7g0", "b16c": "t8g0"};
+const AS2TB={"p0": "t1", "c1": "t1", "c2": "t1", "c3": "t1", "c4": "t2", "c5": "t3", "c6": "t3", "c7": "t3", "c8": "t4", "c9": "t6", "c10": "t5", "c11": "t6", "c12": "t5", "c13": "t5", "c14": "t5", "c15": "t6", "c16": "t6", "c17": "t7", "c18": "t8", "c19": "t8", "c20": "t8", "c21": "t8", "p22": "t8"};
+const TOBE={"stages": [{"id": 1, "en": "Prepare & Approach", "zh": "售前準備"}, {"id": 2, "en": "Probe & Understand", "zh": "合適性評估"}, {"id": 3, "en": "Propose & Confirm", "zh": "產品清單及介紹"}, {"id": 4, "en": "Process & Assure", "zh": "選擇交易賬戶至售後跟進"}], "steps": [{"id": "t1", "stage": 1, "t": "售前準備", "en": "Sales Preparation", "groups": [{"t": "跟進客戶銷售", "items": ["確認客戶產品興趣", "安排銷售預約", "準備銷售物料"], "ppl": ["分行 RM", "投資顧問 IPC"], "chn": [], "sys": ["FWB"], "m": [], "im": {}}, {"t": "IPC 參與銷售", "items": ["與IPC討論客戶需求"], "ppl": ["分行 RM", "投資顧問 IPC"], "chn": [], "sys": ["FWB"], "m": [], "im": {}}, {"t": "細閱售前需知", "items": ["查看QIP詳情", "有效投資交易賬戶", "落單冷靜期狀態", "續期及重覆交易"], "ppl": ["分行 RM", "分行 BM"], "chn": [], "sys": ["FWB"], "m": [], "im": {}}, {"t": "檢查准入條件", "items": ["原有客戶狀態", "VC狀態/表徵", "查看投資經驗"], "ppl": ["分行 RM", "分行 BM"], "chn": [], "sys": ["FWB"], "m": ["c2"], "im": {}}, {"t": "選擇銷售模式", "items": ["分行面對面", "電話辦理"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話"], "sys": ["SMP"], "m": ["c1"], "im": {"1": "c3"}}, {"t": "選擇見證安排(只限VC客)", "items": ["親友陪同見證", "持牌營銷人員見證"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話"], "sys": ["SMP"], "m": [], "im": {}}], "no": "步驟 1", "d": "Sales Preparation"}, {"id": "t2", "stage": 2, "t": "合適性評估", "en": "Suitability Assessment", "groups": [{"t": "交易評估問卷(TAQ):第一部分", "items": ["選擇投資風險取向", "選擇年期偏好"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話"], "sys": ["SMP"], "m": ["c4"], "im": {}}], "no": "步驟 2", "d": "Suitability Assessment"}, {"id": "t3", "stage": 3, "t": "產品清單及介紹", "en": "Product Selection & Presentation", "groups": [{"t": "瀏覽產品清單", "items": ["選擇產品類別", "產品加至介紹清單", "選擇銷售模式及交易類別", "檢查產品風險配對"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話"], "sys": ["SMP"], "m": ["c5"], "im": {}}, {"t": "產品介紹", "items": ["介紹時間計時", "派發銷售文件", "選擇認購已介紹產品"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話", "電郵"], "sys": ["SMP"], "m": ["c6", "c7"], "im": {}}], "no": "步驟 3", "d": "Product Selection & Presentation"}, {"id": "t4", "stage": 4, "t": "選擇交易賬戶", "en": "Select Account", "groups": [{"t": "選擇交易賬戶", "items": ["選擇賬戶組合(單名/聯名)", "選擇交易賬戶", "檢查頻密或短綫交易"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話"], "sys": ["SMP"], "m": ["c8"], "im": {}}], "no": "步驟 4", "d": "Select Account"}, {"id": "t5", "stage": 4, "t": "風險集中度評估及認購產品資料輸入", "en": "Con-Risk & Enter Purchase Detail", "groups": [{"t": "交易評估問卷:第二部分", "items": ["查看客戶須知", "評估集中度及流動性風險"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話"], "sys": ["SMP"], "m": ["c10"], "im": {}}, {"t": "認購產品資料輸入", "items": ["輸入認購金額及費用", "輸入推介原因", "選擇辦理時間"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話"], "sys": ["SMP"], "m": ["c12"], "im": {"2": "c14"}}, {"t": "風險集中度評估", "items": ["計算投資風險集中度"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話"], "sys": ["SMP"], "m": ["c13"], "im": {}}], "no": "步驟 5", "d": "Con-Risk & Enter Purchase Detail"}, {"id": "t6", "stage": 4, "t": "認購資料補充及附加客戶聲明補充", "en": "Enter Supplementary Info", "groups": [{"t": "產品認購補充頁", "items": ["查看注意條款", "填寫客戶疑問"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話"], "sys": ["SMP"], "m": ["c11"], "im": {}}, {"t": "附加客戶聲明補充(只限特定情況)", "items": ["輸入額外聲明資料", "提供相關原因"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話"], "sys": ["SMP"], "m": ["c15"], "im": {}}, {"t": "錄音提示(只限特定情況)", "items": ["選擇錄音模式", "輸入錄音參考編號"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話"], "sys": ["SMP"], "m": ["c16"], "im": {}}], "no": "步驟 6", "d": "Enter Supplementary Info"}, {"id": "t7", "stage": 4, "t": "產品認購確認", "en": "Review & Confirmation", "groups": [{"t": "確認及簽署認購產品", "items": ["查看認購產品詳情", "簽署申請表及附加聲明", "列印申請表"], "ppl": ["分行 RM", "客戶"], "chn": ["見面", "電話", "電郵"], "sys": ["SMP"], "m": ["c17"], "im": {}}, {"t": "補充認購資料", "items": ["輸入接受辦理原因", "輸入轉介資料", "列印銷售記錄表"], "ppl": ["分行 RM"], "chn": [], "sys": ["SMP"], "m": ["c17"], "im": {}}], "no": "步驟 7", "d": "Review & Confirmation"}, {"id": "t8", "stage": 4, "t": "售後跟進", "en": "Post-Sales", "groups": [{"t": "辦理直聯", "items": ["覆核人員覆核", "辦理直聯交易"], "ppl": ["分行 RM", "覆核人員"], "chn": [], "sys": ["WTS"], "m": ["c18"], "im": {}}, {"t": "派發申請文件", "items": ["向客戶提供交易文件副本"], "ppl": ["分行 RM", "客戶"], "chn": ["電郵"], "sys": [], "m": ["c19"], "im": {}}, {"t": "覆核及確認", "items": ["處理銷售文件", "處理錄音", "審批"], "ppl": ["分行 RM", "分行 BM/覆核人員"], "chn": [], "sys": ["SMP"], "m": ["c21"], "im": {"2": "c20"}}], "no": "步驟 8", "d": "Post-Sales"}]};
 
-{r:'#1563',c:'客戶資格 / 賬戶',n:'c1',t:'聯名賬戶下識別唔到「原有客戶」',
- d:['可能 1:交易來人唔係聯名戶 main CIN;可能 2:交易來人從未啟動單名 63 賬戶','聯名第二人如冇單名 63 但有聯名 63,仍被定義為原有客戶(可賣)(合規角度)','用聯名 63 賬戶做投資購買,結算賬戶亦必須係聯名 63'],s:''},
-{r:'#634 / #1268 / #1889 / #1271',c:'客戶資格 / 賬戶',n:'c1',t:'Phone deal 資格及結算賬戶',
- d:['SMP 檢查客戶可否做 Phone deal(C45 / C46);VC 唔可以做 Phone deal','C44 不同意使用存款資料;C45 拒絕人工來電直銷推廣;C46 拒絕電子渠道直銷推廣;C47 拒絕提供個人資料予集團成員作直銷推廣','引申問題:銷售流程內邊啲動作屬「直銷推廣」?要確保可用不同渠道接觸客戶(例如寄送強制文件)','#1271 同 #1889 相同'],
- s:'#1889:SMP 流程內容許揀結算賬戶;另提到 8–9 位 RM 可做 PB 產品,要確保足夠培訓(來自 Roseline)'},
-{r:'訪談',c:'客戶資格 / 賬戶',n:'c8',t:'結算賬戶不可用,流程後段先通知',
- d:['客戶冇可用結算賬戶時,SMP 喺流程後段先通知 RM,要離開 SMP 去 WTS 綁賬戶','原因:冇可用外幣,或 63 投資賬戶未啟動該產品','可去 WTS 63360 查賬戶、可用產品及貨幣;但有 RM 話好快搞掂'],s:''},
-{r:'B8',c:'客戶資格 / 賬戶',n:'c8',t:'揀賬戶時睇唔到賬戶結餘',d:['選擇購買賬戶時睇唔到賬戶結餘'],s:''},
-{r:'#586',c:'客戶資格 / 賬戶',n:'c2',t:'MPI 狀態判斷',
- d:['MPI 按 BOC 內資產限制;系統唔計 off-us 同聯名資產(原文:超過 800M 應自動計為 MPI,單位以原文為準)','RM 要申請須走手動《申請建立 MPI form》','MPI flag 喺 SMP 係 T+1 更新,客戶同日更新狀態並購買 → 要額外批核(訪談)'],s:''},
-{r:'訪談',c:'客戶資格 / 賬戶',n:'c2',t:'VC 狀態由 RM 評估,上訴 flow 冇人用',
- d:['Part 2 係揀 VC 狀態(對應投資資格):所有產品受限 / 結構性產品受限 / non-VC','VC 由 RM 按不同資料評估;現有改狀態嘅上訴 flow,但冇人用過'],s:''},
-{r:'訪談',c:'客戶資格 / 賬戶',n:'c1',t:'SMP 搵唔到聯名 / 企金賬戶',
- d:['輸入 CIN 時,RM 搵唔到 OCRM 睇到嘅某個聯名賬戶;另一個反映搵唔到企金賬戶'],s:''},
-{r:'訪談',c:'客戶資格 / 賬戶',n:'c2',t:'SMP 錯誤訊息唔夠清晰',
- d:['錯誤訊息未能顯示全部原因同解決方法;一宗涉及「原有客戶」問題導致流程失敗(checkbox 剔咗但無效)'],s:''},
-{r:'#1561',c:'客戶資格 / 賬戶',n:'p0',t:'客戶主動提出產品,唔應要求提供第二隻產品',
- d:['基於 UR(推論:user research):RM 仍應嘗試建議替代產品,但客戶拒絕可 opt out(只做 execution)','CC 唔做 advisory,只可 execute;需問客戶是否要分行員工介紹;唔使介紹替代產品'],s:'',v:'UR / CC 全寫待確認'},
-{r:'訪談',c:'客戶資格 / 賬戶',n:'p0',t:'Referral 冇進度可見',
- d:['轉介人冇方法知道現況,除非致電對方','RM 多轉介指定員工(分配落佢小區嘅 FX hub),而唔係 team lead','Digital hub 嘅 referral 唔多,數個月 1 宗'],s:''},
-{r:'訪談',c:'客戶資格 / 賬戶',n:'p0',t:'OCRM 交易紀錄難用 / RM Chat 限制',
- d:['OCRM 交易歷史唔按基金分(排序問題),難查詢;睇唔到 P&L / 總利息,要下載月結單逐筆計','RM Chat 睇唔到前一日訊息(午夜客戶發訊 RM 收唔到),多用於定期 deals'],s:''},
-
-{r:'#1505',c:'產品資料 / 介紹',n:'c6',t:'SMP 內冇基金產品資料',
- d:['SMP 冇基金資料;建議方案之一連結 KMP,但連結載入時間長'],s:'用 KMP 或喺產品清單旁加連結'},
-{r:'訪談',c:'產品資料 / 介紹',n:'c6',t:'介紹計時冇提示,轉頁會重置',
- d:['SMP 唔顯示已過幾耐,RM 要按「完成介紹」先收到時間不足警示','計時中點去另一頁(準備下一產品),計時器會重新開始','Morningstar 基金資料會跳去 L-notes,員工未必可直接匯入新 email 發客戶'],s:''},
-{r:'B1',c:'產品資料 / 介紹',n:'c6',t:'睇唔到基金派息紀錄',
- d:['每隻基金分開唔同頁,希望有統一視圖'],s:'原文標註「can handle in MLP1-2」',v:'可能屬 MLP1–2 範圍,需確認(MLP4 / MLP1–2 銜接位)'},
-{r:'B2',c:'產品資料 / 介紹',n:'c6',t:'缺每間基金公司贖回時間',
- d:['缺贖回交易截止時間(L-note 有);必備基金資料:交易截止時間、派息 record date(完整過去及未來)、結算時間(T+?)、基金假期、貨幣假期','BOC 嘅 switching 定義同他行唔同:只限同一基金公司;唔同公司之間係 demand buy'],s:'原文標註「can handle in MLP1-2 ??」,並寫「如果係 sales journey specific 就唔係」',v:'範圍待確認'},
-{r:'B3',c:'產品資料 / 介紹',n:'c6',t:'WPS 功能想加入平台',
- d:['WPS「我的到期產品」好用,想加入;WPS X-Ray 基金比較不能加基金'],s:''},
-{r:'#235',c:'產品資料 / 介紹',n:'c4',t:'整體減低風險:TAQ 前先提供產品資料',
- d:['客戶主動提出指定產品(或講出產品名)時,RM 可否 email 資料'],s:'TAQ 前先向客戶提供產品資料'},
-{r:'#1614',c:'產品資料 / 介紹',n:'c7',t:'產品文件 / 表格散落多處',
- d:['原文「Forms are 散到一地」,屬 Knowledge Centre 問題;部分文件只喺 L-notes(尤其 FFI)','原文問:暫行方案係咩?訪談要問 SMP flow 入面需要邊啲補充資料'],s:''},
-{r:'A1',c:'產品資料 / 介紹',n:'c9',t:'基金電話錄音語句',
- d:['錄音語句字體太細;現時靠複製貼上同順序讀出,準備時間長且擔心讀錯'],s:'選項加下拉列表(pull-down menu);「7. 投資金額集中風險聲明」加超連結,方便檢閱適用語句'},
-{r:'訪談',c:'產品資料 / 介紹',n:'c12',t:'推介原因等自由輸入欄用 template',
- d:['RM 多用 template(KMP 或 Y-drive),並盡量籠統;因為個別特殊內容通常被 BRCM 查針對性不足'],s:''},
-
-{r:'#1506 / #640 / #642',c:'基金多產品 / 轉換',n:'c5',t:'轉換 + 認購喺同一流程',
- d:['同日購買系統唔實時更新(Prob T+1),唔反映同日多次購買嘅風險級別','2025 年 5 月 SMP release 只容許:A>B 再買 B,或 A>(B+C) 再買 C','As-is 做唔到 A>B 再買 C(最常見:介紹兩隻產品,客戶兩隻都買)','#642:同基金認購 / 轉換分兩個 flow 做,系統無法計入資產集中度','客戶去另一分行投資,資產集中度可能唔準(可能「爆」)'],
- s:'Capture 實時 sales note(包括金額)'},
-{r:'B5',c:'基金多產品 / 轉換',n:'c5',t:'揀轉換或認購太早,無得回頭',
- d:['產品介紹後想改認購 ↔ 轉換,RM 要重啟 SMP flow(訪談);原文話唔符客戶行為、唔合理'],s:'轉換可喺產品介紹後、購買流程內先決定'},
-{r:'#1888 / #972',c:'基金多產品 / 轉換',n:'c5',t:'一張表處理多隻基金',
- d:['#1888:一張表認購多隻基金;#972:一頁紙表單完成多隻基金交易'],s:'同一流程內只簽一次'},
-{r:'#1890',c:'基金多產品 / 轉換',n:'c13',t:'認購中途唔可以改金額',
- d:['基金認購唔可以中途改投資金額,要重做整個流程'],s:'提供返回掣',v:'原文問:需要 BRCM endorsement?'},
-{r:'#1899',c:'基金多產品 / 轉換',n:'c5',t:'延續 SMP 旅程嘅補充聲明',
- d:['建議:同日內延續,只要時間超過要求,毋須補充聲明《是次交易是延續目前的銷售流程》','原本:7 日內要補充聲明;超過 7 日要重做整個 SMP 流程','6 個月內認購同一產品或結構 / 性質類近產品:毋須補充聲明、客戶確認或錄音','如何界定「類近」?(原文旁註 FFI、BR)'],s:'',v:'上述為文件內嘅方向,未確認是否已落實'},
-{r:'#629',c:'基金多產品 / 轉換',n:'c5',t:'基金重複購買(兩次間隔較長)',
- d:['類近產品嘅銷售腳本(如風險)有共同模組,搵出嚟可減時間'],s:'訂立更多例外情況,例如重複購買、類近產品'},
-{r:'#778 / #1269',c:'基金多產品 / 轉換',n:'c5',t:'贖回基金唔可以喺 SMP 做',
- d:['As-is:用紙本表格 + 客戶簽署','頻密 / 短期交易可喺 SMP 做,但需讀聲明(避免 RM 賺假佣);系統顯示警示,檢查錄音聲明(高風險錄音),並附 6 個月交易及 P&L excel','系統唔會阻止某些動作,所以冇防止未授權交易','頻密 / 短期定義:同一基金 3 個月內轉換 ≥2 次;3 個月內 20 宗交易;同一基金 6 個月內轉換 2 次','OCRM 只顯示過去 6 個月紀錄,RM 入 SMP 前要自己查;客戶要提供繼續原因'],s:'基金名 / 代碼、贖回限額、客戶資料放喺 SMP 會較方便'},
-{r:'訪談',c:'基金多產品 / 轉換',n:'c5',t:'贖回做法不一',
- d:['頻密 / 短期交易:走 SMP,再 WTS 直聯(12410)','普通贖回:有 RM 先喺 OCRM 查有冇頻密 / 短期交易,直接填表再 WTS 直聯;亦有 RM 一律走 SMP 確認,再填表及 WTS'],s:''},
-
-{r:'訪談',c:'產品別流程',n:'c5',t:'ELN 銷售流程太長',
- d:['單宗可能要半日至一整日,好多來回','FinIQ 報價 > Dummy SMP(30 分鐘)> 等 PB 產品代碼(最多 30 分鐘)> 返 SMP 完成(30 分鐘)','要離開 SMP 查「開船」情況'],s:''},
-{r:'訪談',c:'產品別流程',n:'c5',t:'CD 流程複雜易忘',
- d:['SMP > 錄音 > WTS(輸入幾個 code,難記)> checker check;耐冇做就忘記(連 checker 都係)'],s:''},
-{r:'訪談',c:'產品別流程',n:'c5',t:'CLI 流程冇人識',
- d:['F2F flow 少人識(連 BSM),多數轉介 FX hub,因流程唔同','錄音腳本唔配合 CLI 嘅動態價格','65+ non-VC 客戶唔可電話交易 → 永遠買唔到 CLI'],s:''},
-{r:'訪談',c:'產品別流程',n:'c5',t:'SMP 唔支援所有結構性投資',
- d:['只支援「Target Rate Investment」(TRI,同 SD);想加 Double-no-touch、One-touch','SME 客戶用 SMP 做 SI / CLI'],s:'',v:'SD 全寫待確認'},
-{r:'B8',c:'產品別流程',n:'p0',t:'OCRM 上 SD 資料不足',
- d:['只有到期日、金額、已收利息;冇產品代碼同佣金資料'],s:''},
-
-{r:'#1267',c:'系統 / 批核',n:'c1',t:'SMP 閒置自動登出',
- d:['原 60 分鐘,現 90 分鐘,仍缺閒置警告;Phone deal 及 F2F 都適用;登出後要重做流程','RM 未按最後「完成」就誤關 tab,SMP flow 會丟失且搵唔返'],s:''},
-{r:'#1900',c:'系統 / 批核',n:'c20',t:'批核層級降低',
- d:['原文:同本項目唔直接相關,屬整體營運改動;但大幅提升另類流程誘因,1/2 級批核只需 BM'],s:''},
-{r:'#1317',c:'系統 / 批核',n:'c18',t:'基金交易要多次「拉卡」(最多 4 次)',
- d:['原文建議應合併;可能涉及 WTS(斷點);大額交易 WTS 提款有限制以防欺詐','批核門檻太高(例:認購折扣)'],s:'訪談可再問',v:'「拉卡」具體指咩操作待核實'},
-{r:'訪談',c:'系統 / 批核',n:'c21',t:'Campaign code / 同日保險及投資',
- d:['Campaign code 只適用新客或重新啟動客戶','投資 code 錯誤 checker 可驗證;保險 checker 驗唔到,要重做整個付款 / 建議書流程','RM 反映唔可以做同日保險及投資'],s:'',v:'同日保險及投資一項原文標註「need to validate」'},
-
-{r:'#659',c:'表格 / 錄音 / 設備',n:'c17',t:'SMP 電子流程申請表日期 / 時間',
- d:['申請表應自動填入日期 / 時間(包括「bank use only」日期 / 時間)'],s:''},
-{r:'訪談',c:'表格 / 錄音 / 設備',n:'c11',t:'簡易錄音不受歡迎',
- d:['客戶近期喺 online 自己買完,F2F SMP flow 仍只提供完整錄音','簡易錄音冇清晰指引(幾時、點用)、慳時唔多、更易被 BRCM 查'],s:''},
-{r:'訪談',c:'表格 / 錄音 / 設備',n:'c17',t:'Sign-pad 不可靠',
- d:['部分 RM 寧願每次印出認購表俾客戶簽'],s:''},
-{r:'訪談',c:'表格 / 錄音 / 設備',n:'c17',t:'辦公設備問題',
- d:['RM 冇自己 laptop(後勤只有 desktop)','會議室設備多數失靈、纜線外露易斷,導致死機(要提醒客戶小心)','設備遺失 / 損壞時搵唔到負責人報告'],s:''}
-];
-
-// 產品 × 渠道 × 步驟 矩陣(來源:Investment journey product table 圖)
-// 表頭 stage 色帶跟 PPMJourneyMap 劃分(STEP 5–15 = stage 3,16–21 = stage 4);原圖表頭顏色 STEP 8–9 為 stage 4、STEP 10 為 stage 3
-// s: m = Must(黃)· c = Conditional(紫)· x = Skip(灰);顏色由我按圖判讀。 「被切」= 原圖文字被截斷。
 const MX=(function(){
 const steps=[
  ['c1','輸入 CIN / 選擇賬戶組合',1],['c2','檢查交易來人',1],['c3','核實客戶身份 & 所在地',1],
@@ -626,8 +542,8 @@ const META={
   {id:2,en:'Probe & Understand',zh:'合適性評估'},
   {id:3,en:'Propose & Confirm',zh:'產品清單至附加客戶聲明(STEP 5–15)'},
   {id:4,en:'Process & Assure',zh:'認購確認及售後(STEP 16–21)'}],
- types:{gate:'前置條件 / Gate',scenario:'情境分支',exception:'例外 / Pain point',product:'產品別差異'},
- sourceNotes:'PPMJourneyMap、Investment_Flow_As-Is、Investment_Flow_PainPoint、InvestmentFlowSummary_v2、Investment journey product table(圖)。Stage 劃分跟 PPMJourneyMap(stage 3 = STEP 5–15,stage 4 = STEP 16–21 + 售後);產品表表頭顏色將 STEP 8–9 歸 Process & Assure、STEP 10 歸 Propose & Confirm,兩者有出入,待同事確認。標「推論」「待核實」者未經確認。'
+ types:{gate:'前置條件 / Gate',scenario:'情境分支',product:'產品別差異'},
+ sourceNotes:'PPMJourneyMap、Investment_Flow_As-Is、Investment_Flow_PainPoint、InvestmentFlowSummary_v2、Investment journey product table(圖)。Stage 劃分跟 PPMJourneyMap(stage 3 = STEP 5–15,stage 4 = STEP 16–21 + 售後);產品表表頭顏色將 STEP 8–9 歸 Process & Assure、STEP 10 歸 Propose & Confirm,兩者有出入,待同事確認。標「推論」「待核實」者未經確認。To-Be flow 及痛點取自 Figma「MLP 4 - Investment Journey」RM To-be User Journey Mapping(2026-12-08 擷取);As-Is 視圖痛點嘅相關步驟係助理對應(推論)。原 Investment_Flow_PainPoint 51 項已於 2026-12-08 移除。'
 };
 const NODES=[
  {
@@ -667,11 +583,7 @@ const NODES=[
      "SMP 唔俾開始銷售流程",
      "要先重做 QIP 先可以入 SMP"
     ],
-    "pain": [
-     "#1895",
-     "#1750",
-     "#1894"
-    ],
+    "pain": [],
     "note": "65 歲客戶 QIP 重做被列為 pain point;QIP Phase II 改善另有 ticket #1894。設計機會:喺入 SMP 前提早提示 QIP 狀態。"
    },
    {
@@ -684,10 +596,7 @@ const NODES=[
      "原有客戶:RM 可主動跟進",
      "非原有客戶:需要客戶主動 (客戶主動 flow),RM 唔可以主動推銷"
     ],
-    "pain": [
-     "#1561",
-     "#1563"
-    ],
+    "pain": [],
     "note": "#1563 涉及聯名賬戶下「原有客戶」判斷。"
    },
    {
@@ -726,9 +635,7 @@ const NODES=[
      "RM 主動:只限原有客戶、要跟 suitability 流程",
      "Pain point #1561:客戶主動提出產品時,唔應被要求再提供第二隻產品;RM 仍可建議替代,客戶拒絕可 opt out(只做 execution)— 此為文件內建議,非現況"
     ],
-    "pain": [
-     "#1561"
-    ],
+    "pain": [],
     "note": "CC 唔做 advisory,只可 execute(#1561 原文)。UR / CC 全寫待確認。"
    }
   ]
@@ -764,9 +671,7 @@ const NODES=[
      "需決定以邊位客戶為交易來人",
      "原有客戶判斷以聯名邏輯處理"
     ],
-    "pain": [
-     "#1563"
-    ],
+    "pain": [],
     "note": "#1563:聯名賬戶下「原有客戶」判斷有問題。"
    },
    {
@@ -782,21 +687,6 @@ const NODES=[
     "note": ""
    },
    {
-    "id": "b2d",
-    "type": "exception",
-    "t": "SMP 閒置登出",
-    "src": "src",
-    "cond": "閒置超過 90 分鐘(舊 60 分鐘)",
-    "eff": [
-     "無預警自動登出,要重做流程",
-     "未剔最後「完成」就誤關 tab → SMP flow 丟失且搵唔返"
-    ],
-    "pain": [
-     "#1267"
-    ],
-    "note": "設計機會:登出前倒數提示 + 草稿保留。"
-   },
-   {
     "id": "b2e",
     "type": "scenario",
     "t": "選擇交易模式:面對面 / Phone Deal / 遙距",
@@ -807,9 +697,7 @@ const NODES=[
      "Phone Deal:見 STEP 3",
      "遙距:見 STEP 1 遙距 / RM Chat"
     ],
-    "pain": [
-     "#1666"
-    ],
+    "pain": [],
     "note": ""
    }
   ]
@@ -861,9 +749,7 @@ const NODES=[
     "eff": [
      "ELN、公司債券只限 MPI 客戶"
     ],
-    "pain": [
-     "#586"
-    ],
+    "pain": [],
     "prod": [
      "ELN",
      "CorpBond"
@@ -895,12 +781,7 @@ const NODES=[
      "結算賬戶選擇相關 pain point 較多",
      "電話跟進可能延續 SMP 旅程"
     ],
-    "pain": [
-     "#634",
-     "#1268",
-     "#1889",
-     "#1666"
-    ],
+    "pain": [],
     "note": "BRCM:phone-deal 文件分享 3+4 項、錄音 3+4 項(slide 照片,數字待核實)。65+ non-VC 唔可以電話購買。",
     "ch": "Phone"
    }
@@ -936,9 +817,7 @@ const NODES=[
      "RM 主動致電客戶核實身份及所在地",
      "客戶來電(Inbound)唔適用(推論)"
     ],
-    "pain": [
-     "#634"
-    ],
+    "pain": [],
     "note": "「客戶來電唔適用」係我對 Outbound call only 嘅推論,待核實。",
     "ch": "Phone"
    }
@@ -976,9 +855,7 @@ const NODES=[
     "eff": [
      "必須輸入原因先可以繼續"
     ],
-    "pain": [
-     "#1894"
-    ],
+    "pain": [],
     "note": "QIP Phase II 或會改變預填邏輯(待核實)。"
    },
    {
@@ -991,39 +868,8 @@ const NODES=[
      "進入 mismatch product flow",
      "需額外聲明 / 批核(細節待核實)"
     ],
-    "pain": [
-     "B6"
-    ],
+    "pain": [],
     "note": "B6:債券+基金合併購買時,TAQ Q2 年期顯示衝突(基金 >1 年 / ELI <1 年)。"
-   },
-   {
-    "id": "b4c",
-    "type": "exception",
-    "t": "65 歲客戶重做 TAQ / 強制同一投資選項",
-    "src": "src",
-    "cond": "65 歲客戶重做 TAQ",
-    "eff": [
-     "客戶揀兩隻唔同產品,系統強制揀同一個投資選項"
-    ],
-    "pain": [
-     "#1473"
-    ],
-    "note": ""
-   },
-   {
-    "id": "b4d",
-    "type": "exception",
-    "t": "30 日內重做 TAQ 要批核",
-    "src": "src",
-    "cond": "30 日內再做 TAQ",
-    "eff": [
-     "需批核;系統可能偵測唔到",
-     "產品已介紹但未購買 → 流程變 incomplete"
-    ],
-    "pain": [
-     "B4"
-    ],
-    "note": "原文建議加「停止 TAQ flow」選項,並豁免重做。"
    },
    {
     "id": "b4e",
@@ -1034,9 +880,7 @@ const NODES=[
     "eff": [
      "原文提出:RM 可否先 email 產品資料,再做 TAQ"
     ],
-    "pain": [
-     "#235"
-    ],
+    "pain": [],
     "note": "#235 為「整體減低風險」方向,非現行流程。"
    }
   ]
@@ -1123,11 +967,7 @@ const NODES=[
      "涉及兩個交易動作",
      "現時 SMP 處理唔順"
     ],
-    "pain": [
-     "#1506",
-     "#640",
-     "#642"
-    ],
+    "pain": [],
     "prod": [
      "Fund"
     ],
@@ -1143,10 +983,7 @@ const NODES=[
      "贖回唔可以喺 SMP 做,現行用紙本表格 + 客戶簽署",
      "做法不一:有 RM 先喺 OCRM 查頻密 / 短期,再填表 + WTS 直聯;有 RM 一律走 SMP"
     ],
-    "pain": [
-     "#778",
-     "#1269"
-    ],
+    "pain": [],
     "prod": [
      "Fund"
     ],
@@ -1164,10 +1001,7 @@ const NODES=[
      "6 個月內認購同一或類近產品 → 免補充聲明、客戶確認、錄音(文件內方向)",
      "「類近」如何界定:待定"
     ],
-    "pain": [
-     "#1899",
-     "#629"
-    ],
+    "pain": [],
     "prod": [
      "Fund"
     ],
@@ -1185,10 +1019,7 @@ const NODES=[
      "客戶須給繼續原因",
      "OCRM 只顯示過去 6 個月,RM 入 SMP 前要自己查"
     ],
-    "pain": [
-     "#778",
-     "#1269"
-    ],
+    "pain": [],
     "prod": [
      "Fund"
     ],
@@ -1203,11 +1034,7 @@ const NODES=[
     "eff": [
      "一張表處理多隻基金"
     ],
-    "pain": [
-     "#1888",
-     "#972",
-     "#2104"
-    ],
+    "pain": [],
     "note": "設計機會:批量輸入。"
    }
   ]
@@ -1234,36 +1061,6 @@ const NODES=[
   ],
   "link": "BRCM 抽查:「產品介紹」係個人客戶出事最多類別 (11)(slide 照片,數字待核實)。",
   "br": [
-   {
-    "id": "b6a",
-    "type": "exception",
-    "t": "介紹時間太短 → 警示 + 聲明 G",
-    "src": "src",
-    "cond": "計時低於參考分鐘數",
-    "eff": [
-     "系統警示",
-     "RM 需簽聲明 G 才可繼續"
-    ],
-    "pain": [],
-    "note": "早前 as-is 寫 4 組(15/17/12/12),產品表只有 3 級;括號數字係咪 VC,待核實。"
-   },
-   {
-    "id": "b6b",
-    "type": "exception",
-    "t": "SMP 內冇基金資料",
-    "src": "src",
-    "cond": "RM 想喺 SMP 內查基金資料",
-    "eff": [
-     "SMP 無基金產品資訊,RM 要離開系統查"
-    ],
-    "pain": [
-     "#1505"
-    ],
-    "prod": [
-     "Fund"
-    ],
-    "note": "設計機會:SMP 內嵌產品資料。"
-   },
    {
     "id": "b6c",
     "type": "gate",
@@ -1295,37 +1092,7 @@ const NODES=[
   "sys": [
    "RM"
   ],
-  "br": [
-   {
-    "id": "b7a",
-    "type": "exception",
-    "t": "Phone Deal 文件分享",
-    "src": "inf",
-    "cond": "客戶唔喺面前",
-    "eff": [
-     "需電子 / 郵寄方式交付並留痕"
-    ],
-    "pain": [
-     "#634"
-    ],
-    "note": "BRCM 抽查有 phone-deal 文件分享事項,數字待核實。",
-    "ch": "Phone"
-   },
-   {
-    "id": "b7b",
-    "type": "exception",
-    "t": "產品文件 / 表格散落多處",
-    "src": "src",
-    "cond": "RM 搵文件",
-    "eff": [
-     "Knowledge Centre 問題;部分文件只喺 L-notes(尤其 FFI)"
-    ],
-    "pain": [
-     "#1614"
-    ],
-    "note": "原文問暫行方案係咩。"
-   }
-  ]
+  "br": []
  },
  {
   "id": "c8",
@@ -1349,22 +1116,6 @@ const NODES=[
   ],
   "br": [
    {
-    "id": "b8a",
-    "type": "exception",
-    "t": "賬戶 roadblock (WTS 63360)",
-    "src": "src",
-    "cond": "賬戶狀態唔符合交易",
-    "eff": [
-     "流程被擋,需處理賬戶問題"
-    ],
-    "pain": [
-     "#634",
-     "#1268",
-     "#1889"
-    ],
-    "note": "#634/1268/1889 為 phone deal / 結算賬戶相關。"
-   },
-   {
     "id": "b8b",
     "type": "scenario",
     "t": "基金:偵測頻密 / 短期交易",
@@ -1374,10 +1125,7 @@ const NODES=[
      "系統偵測並提示;定義見 STEP 5「頻密 / 短期交易」",
      "可喺 SMP 做,但需讀聲明、客戶給原因"
     ],
-    "pain": [
-     "#778",
-     "#1269"
-    ],
+    "pain": [],
     "prod": [
      "Fund"
     ],
@@ -1421,25 +1169,6 @@ const NODES=[
      "Fund"
     ],
     "note": "TTS 全寫待確認。"
-   },
-   {
-    "id": "b9y",
-    "type": "exception",
-    "t": "電話錄音語句(基金)",
-    "src": "src",
-    "cond": "Phone deal 基金錄音",
-    "eff": [
-     "錄音語句字體太細",
-     "靠複製貼上、順序讀出,準備時間長、擔心讀錯"
-    ],
-    "pain": [
-     "A1"
-    ],
-    "prod": [
-     "Fund"
-    ],
-    "note": "原文建議:選項加下拉列表;「7. 投資金額集中風險聲明」加超連結。",
-    "ch": "Phone"
    }
   ]
  },
@@ -1546,21 +1275,6 @@ const NODES=[
     ],
     "pain": [],
     "note": "批核層級待核實。"
-   },
-   {
-    "id": "b9b",
-    "type": "exception",
-    "t": "繼續後不能改金額",
-    "src": "src",
-    "cond": "已按繼續進入下一頁",
-    "eff": [
-     "不能返回改認購金額",
-     "要改就要整個流程重做"
-    ],
-    "pain": [
-     "#1890"
-    ],
-    "note": "設計機會:容許返回或草稿。"
    }
   ],
   "link": "as-is 嘅 20% 同產品表嘅 60% / 20% / 80% 係咪同一個檢查,待核實。"
@@ -1659,9 +1373,7 @@ const NODES=[
     "eff": [
      "需填附加客戶聲明(原圖:Required under the following conditions)"
     ],
-    "pain": [
-     "#1563"
-    ],
+    "pain": [],
     "prod": [],
     "note": "見 STEP 0「原有客戶 vs 非原有客戶」"
    },
@@ -1700,10 +1412,7 @@ const NODES=[
     "eff": [
      "需填附加客戶聲明(原圖:Required under the following conditions)"
     ],
-    "pain": [
-     "#778",
-     "#1269"
-    ],
+    "pain": [],
     "prod": [
      "Fund"
     ],
@@ -1718,9 +1427,7 @@ const NODES=[
     "eff": [
      "需填附加客戶聲明(原圖:Required under the following conditions)"
     ],
-    "pain": [
-     "B4"
-    ],
+    "pain": [],
     "prod": [],
     "note": "與 B4「30 日內重做 TAQ」可能相關,待核實"
    },
@@ -1760,20 +1467,7 @@ const NODES=[
    "SMP"
   ],
   "link": "BRCM 抽查:錄音相關事項為個人客戶第二大類別之一(slide 數字待核實)。",
-  "br": [
-   {
-    "id": "b13a",
-    "type": "exception",
-    "t": "忘記列印銷售紀錄 → 要重做整個流程",
-    "src": "src",
-    "cond": "錄音後才發現未印銷售紀錄",
-    "eff": [
-     "整個流程重做"
-    ],
-    "pain": [],
-    "note": "與 #1614 表格處理問題相關與否未確認。"
-   }
-  ]
+  "br": []
  },
  {
   "id": "c17",
@@ -1794,34 +1488,6 @@ const NODES=[
    "打印機"
   ],
   "br": [
-   {
-    "id": "b14a",
-    "type": "exception",
-    "t": "申請表日期 / 時間要手填",
-    "src": "src",
-    "cond": "SMP 電子流程產生申請表",
-    "eff": [
-     "日期 / 時間(包括「bank use only」)應自動填入"
-    ],
-    "pain": [
-     "#659"
-    ],
-    "note": "文件內建議,非現況確認。"
-   },
-   {
-    "id": "b14b",
-    "type": "exception",
-    "t": "辦公設備問題",
-    "src": "src",
-    "cond": "RM 用會議室 / 後勤設備",
-    "eff": [
-     "RM 冇自己 laptop(後勤只有 desktop)",
-     "會議室設備多數失靈、纜線外露易斷 → 死機",
-     "設備遺失 / 損壞搵唔到負責人"
-    ],
-    "pain": [],
-    "note": ""
-   },
    {
     "id": "b15a",
     "type": "scenario",
@@ -1857,35 +1523,6 @@ const NODES=[
    "WTS"
   ],
   "br": [
-   {
-    "id": "b16a",
-    "type": "exception",
-    "t": "延遲直聯 (資金未入)",
-    "src": "src",
-    "cond": "賬戶資金未到",
-    "eff": [
-     "直聯延遲"
-    ],
-    "pain": [],
-    "note": ""
-   },
-   {
-    "id": "b16b",
-    "type": "exception",
-    "t": "基金交易要多次「拉卡」(最多 4 次)",
-    "src": "ver",
-    "cond": "基金交易",
-    "eff": [
-     "原文建議合併;可能涉及 WTS 斷點;大額交易 WTS 提款有限制以防欺詐"
-    ],
-    "pain": [
-     "#1317"
-    ],
-    "prod": [
-     "Fund"
-    ],
-    "note": "「拉卡」具體指咩操作待核實(我早前寫「直聯 key」係推論,已更正)。"
-   },
    {
     "id": "b16c",
     "type": "scenario",
@@ -1938,22 +1575,7 @@ const NODES=[
   "sys": [
    "批核系統"
   ],
-  "br": [
-   {
-    "id": "b17a",
-    "type": "exception",
-    "t": "批核層級調低",
-    "src": "src",
-    "cond": "提案縮減批核層級",
-    "eff": [
-     "部分情況由高層降至 BM"
-    ],
-    "pain": [
-     "#1900"
-    ],
-    "note": ""
-   }
-  ]
+  "br": []
  },
  {
   "id": "c21",
@@ -1971,21 +1593,7 @@ const NODES=[
    "Checker"
   ],
   "link": "",
-  "br": [
-   {
-    "id": "b21a",
-    "type": "exception",
-    "t": "Checker 驗證 campaign / 投資 code",
-    "src": "src",
-    "cond": "有 campaign code",
-    "eff": [
-     "投資 code 錯誤,checker 可驗證",
-     "保險 code checker 驗唔到 → 要重做整個付款 / 建議書流程"
-    ],
-    "pain": [],
-    "note": "原文標註「[need to validate]」嘅同日保險及投資一項,未確認。"
-   }
-  ]
+  "br": []
  },
  {
   "id": "p22",
@@ -2031,8 +1639,8 @@ const IC={
  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  repeat:'<path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 013-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 01-3 3H4"/>'
 };
-const ICON_OF={p0:'clipboard',c1:'user',c2:'shield',c3:'pin',c4:'checks',c5:'list',c6:'present',c7:'file',c8:'wallet',c9:'mic',c10:'cliptick',c11:'filepen',c12:'edit',c13:'gauge',c14:'hourglass',c15:'filetick',c16:'hash',c17:'sign',c18:'link',c19:'copy',c20:'approve',c21:'eye',p22:'repeat'};
-const TXT_IC={c4:'TAQ',c10:'TAQ'};
+const ICON_OF={p0:'clipboard',c1:'user',c2:'shield',c3:'pin',c4:'checks',c5:'list',c6:'present',c7:'file',c8:'wallet',c9:'mic',c10:'cliptick',c11:'filepen',c12:'edit',c13:'gauge',c14:'hourglass',c15:'filetick',c16:'hash',c17:'sign',c18:'link',c19:'copy',c20:'approve',c21:'eye',p22:'repeat',t1:'clipboard',t2:'checks',t3:'present',t4:'wallet',t5:'gauge',t6:'filepen',t7:'sign',t8:'approve'};
+const TXT_IC={c4:'TAQ',c10:'TAQ',t2:'TAQ'};
 
 </script>
 <script>
@@ -2044,34 +1652,58 @@ const tag=s=>s&&TAG[s]?`<span class="tag ${s}">${TAG[s]}</span>`:'';
 const icon=id=>TXT_IC[id]?`<span class="ic txt" aria-hidden="true">${TXT_IC[id]}</span>`:`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[ICON_OF[id]]||IC.list}</svg></span>`;
 const lbl=n=>typeof n.no==='number'?'STEP '+n.no:n.no;
 const nodeById=id=>NODES.find(n=>n.id===id);
-const PAINR={};PAIN.forEach(p=>p.r.split('/').forEach(r=>{r=r.trim();if(!PAINR[r])PAINR[r]=p}));
-const painByNode={};PAIN.forEach(p=>{painByNode[p.n]=(painByNode[p.n]||0)+1});
-const state={types:new Set(Object.keys(META.types)),row:'',ch:'F2F',q:''};
+const PAINR={};PAIN.forEach(p=>PAINR[p.r]=p);
+const painByNode={};PAIN.forEach(p=>[p.n,p.n2].forEach(k=>painByNode[k]=(painByNode[k]||0)+1));
+let savedMode='asis';try{savedMode=localStorage.getItem('mlp4-mode')==='tobe'?'tobe':'asis'}catch(e){}
+const state={types:new Set(Object.keys(META.types)),row:'',ch:'F2F',q:'',mode:savedMode};
+const TB=()=>state.mode==='tobe';
 
 // ================= tree =================
-const root={id:'root',kind:'root',ch:[]};
-const byId={root};
-META.stages.forEach(s=>{const sn={id:'s'+s.id,kind:'stage',st:s.id,data:s,ch:[],parent:root};root.ch.push(sn);byId[sn.id]=sn});
-NODES.forEach(n=>{
-  const sn=byId['s'+n.stage];
-  const node={id:n.id,kind:'step',st:n.stage,data:n,ch:[],parent:sn};
-  (n.br||[]).forEach(b=>{const bn={id:b.id,kind:'br',st:n.stage,data:b,ch:[],parent:node};node.ch.push(bn);byId[b.id]=bn});
-  sn.ch.push(node);byId[n.id]=node;
-});
-const open=new Set(['root',...root.ch.map(s=>s.id)]);
+let root,byId,open,cur=[];
+function build(){
+  root={id:'root',kind:'root',ch:[]};byId={root};
+  (TB()?TOBE.stages:META.stages).forEach(s=>{const sn={id:'s'+s.id,kind:'stage',st:s.id,data:s,ch:[],parent:root};root.ch.push(sn);byId[sn.id]=sn});
+  if(TB()){
+    TOBE.steps.forEach(n=>{
+      const sn=byId['s'+n.stage],node={id:n.id,kind:'step',st:n.stage,data:n,ch:[],parent:sn};
+      n.groups.forEach((g,j)=>{const gn={id:n.id+'g'+j,kind:'grp',st:n.stage,data:g,ch:[],parent:node};node.ch.push(gn);byId[gn.id]=gn});
+      NODES.forEach(a=>(a.br||[]).forEach(b=>{const gid=BR2G[b.id];if(!gid||gid.split('g')[0]!==n.id)return;const gn=byId[gid];const bn={id:'tb_'+b.id,kind:'br',st:n.stage,data:b,ch:[],parent:gn,src0:a};gn.ch.push(bn);byId[bn.id]=bn}));
+      sn.ch.push(node);byId[n.id]=node});
+    cur=TOBE.steps;
+  }else{
+    NODES.forEach(n=>{
+      const sn=byId['s'+n.stage];
+      const node={id:n.id,kind:'step',st:n.stage,data:n,ch:[],parent:sn};
+      (n.br||[]).forEach(b=>{const bn={id:b.id,kind:'br',st:n.stage,data:b,ch:[],parent:node};node.ch.push(bn);byId[b.id]=bn});
+      sn.ch.push(node);byId[n.id]=node;
+    });
+    cur=NODES;
+  }
+  open=new Set(['root',...root.ch.map(s=>s.id)]);
+}
+build();
 let sel=null;
 const world=$('#world'),svg=$('#links'),stage=$('#stage');
 const els={};
+const tbOn=()=>TB()&&!!(state.row||state.ch);
+function tbCell(id){const rows=state.row?[state.row]:MX.rows.map(r=>r.id),chs=state.ch?[state.ch]:['F2F','Phone'];const cnt={m:0,c:0,x:0},notes=new Set();
+  rows.forEach(r=>chs.forEach(ch=>{const c=MX.cell(r,ch,id);cnt[c.s]++;notes.add(c.t)}));
+  const ks=['m','c','x'].filter(k=>cnt[k]);return ks.length===1?{s:ks[0],t:notes.size===1?[...notes][0]:'',cnt}:{s:'mix',t:'',cnt}}
+const stShort=c=>c.s==='mix'?'視產品／渠道而定':MX.stateName[c.s].split(' ')[0];
+const fLabel=()=>(state.row?MX.label(MX.R[state.row]):'全部產品')+' · '+(state.ch==='F2F'?'面對面':state.ch==='Phone'?'電話':'全部渠道');
 function html(t){
-  if(t.kind==='root')return 'MLP4 投資銷售流程<br>As-Is';
+  if(t.kind==='root')return 'MLP4 投資銷售流程<br>'+(TB()?'To-Be':'As-Is');
   if(t.kind==='stage')return `<span class="en">STAGE ${t.st} · ${esc(t.data.en)}</span>${esc(t.data.zh)}`;
   if(t.kind==='step'){const n=t.data;return `${icon(n.id)}<span><span class="no">${esc(lbl(n))}${n.time?' · ⏱ '+esc(n.time):''}${painByNode[n.id]?' · ⚠ '+painByNode[n.id]:''}</span><span class="t">${esc(n.t)}</span>${n.d?`<span class="d">${esc(n.d)}</span>`:''}<span class="mx"></span></span>`}
+  if(t.kind==='grp'){const g=t.data,on=tbOn();const c=on&&g.m.length?tbCell(g.m[0]):null;
+    const it=g.items.map((x,i)=>{const im=g.im[i];const ic=on&&im?tbCell(im):null;return esc(x)+(ic&&ic.s!=='m'?` <i>· ${esc(stShort(ic))}</i>`:'')}).join('<br>');
+    return `<span class="ty">工作組 · ${g.items.length} 項</span><b>${esc(g.t)}</b><span class="gl">${it}</span><span class="mx${c?' on':''}">${c?`<b>${esc(stShort(c))}</b>${c.t?' · '+esc(c.t):''}`:''}</span>`}
   const b=t.data;return `<span class="ty">${esc(META.types[b.type]||b.type)}${tag(b.src)}</span>${esc(b.t)}`;
 }
 function el(t){
   if(els[t.id])return els[t.id];
   const d=document.createElement('div');
-  d.className='mn '+(t.kind==='root'?'root':t.kind==='stage'?'stg st'+t.st:t.kind==='step'?'step':'br '+t.data.type);
+  d.className='mn '+(t.kind==='root'?'root':t.kind==='stage'?'stg st'+t.st:t.kind==='step'?'step'+(TB()?' tb':''):t.kind==='grp'?'grp st'+t.st:'br '+t.data.type);
   d.innerHTML=html(t);d.dataset.id=t.id;d.style.opacity=0;
   if(t.ch.length&&t.kind!=='root'){const b=document.createElement('button');b.className='mtg';b.dataset.tg=t.id;b.title='展開 / 收起';d.appendChild(b)}
   world.appendChild(d);els[t.id]=d;
@@ -2176,7 +1808,23 @@ function painHtml(ids){
   const seen=new Set(),items=[];ids.forEach(r=>{const p=PAINR[r];const k=p||r;if(!seen.has(k)){seen.add(k);items.push([r,p])}});
   return items.map(([r,p])=>p?`<div class="pi"><div class="ph"><button class="ref pk" data-p="${esc(r)}" style="border:0;cursor:pointer" title="喺 Pain point 表搵">${esc(p.r)}</button><span class="pt">${esc(p.t)}</span></div><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.s?`<div class="sg">原文建議:${esc(p.s)}</div>`:''}${p.v?`<div class="vf">待核實:${esc(p.v)}</div>`:''}</div>`:`<div class="pi"><span class="ref">${esc(r)}</span></div>`).join('');
 }
+function painList(arr){return arr.map(p=>`<div class="pi"><div class="ph"><span class="pt pk" data-p="${esc(p.t)}" title="喺 Pain point 表搵">${esc(p.t)}</span></div><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+function ppl(g){return (g.ppl.length?`<div class="rk">角色</div>${chips(g.ppl)}`:'')+(g.chn.length?`<div class="rk">渠道</div>${chips(g.chn)}`:'')+(g.sys.length?`<div class="rk">系統</div>${chips(g.sys)}`:'')}
 function detail(t){
+  if(TB()&&t.kind==='step'){const n=t.data,st=TOBE.stages[n.stage-1],np=PAIN.filter(p=>p.n2===n.id);
+    const u=k=>[...new Set(n.groups.flatMap(g=>g[k]))];
+    return `<div class="meta">${esc(lbl(n))} · STAGE ${n.stage} · ${esc(st.en)}${tag('src')}</div><h2>${esc(n.t)}</h2><div class="sub">${esc(n.en)}</div>`+
+      acc(`工作內容 (${n.groups.length})`,n.groups.map((g,j)=>`<div class="gw"><button class="brl stp" data-go="${n.id}g${j}">${esc(g.t)}</button>${ul(g.items)}</div>`).join(''))+
+      acc('角色 / 渠道 / 系統',ppl({ppl:u('ppl'),chn:u('chn'),sys:u('sys')}))+
+      acc(`相關痛點 (${np.length})`,painList(np));
+  }
+  if(t.kind==='grp'){const g=t.data,p=t.parent.data,np=PAIN.filter(x=>x.n2===p.id);
+    return `<div class="meta">工作組${tag('src')} · 喺 <a href="#" data-go="${p.id}">${esc(lbl(p))} ${esc(p.t)}</a></div><h2>${esc(g.t)}</h2>`+
+      (g.m.length?`<div class="sub">對應 As-Is:${g.m.map(id=>esc(lbl(nodeById(id)))+' '+esc(nodeById(id).t)).join('、')}${Object.values(g.im).map(id=>'、'+esc(lbl(nodeById(id)))+' '+esc(nodeById(id).t)+'(只限細項)').join('')}${tag('inf')}</div>`:'<div class="sub">冇對應 As-Is 產品表步驟,唔跟產品／渠道變。</div>')+
+      (tbOn()&&g.m.length?(c=>`<div class="mxs ms-${c.s}"><b>${esc(fLabel())}</b>:${c.s==='mix'?`視產品／渠道而定(Must ${c.cnt.m} / Conditional ${c.cnt.c} / Skip ${c.cnt.x} 個組合)`:esc(MX.stateName[c.s])}${c.t?`<br>${esc(c.t)}`:''}<br><span class="sub">沿用 As-Is 產品表規則(推論),唔代表 To-Be 已確認。</span></div>`)(tbCell(g.m[0])):'')+
+      acc('細項',ul(g.items))+acc('角色 / 渠道 / 系統',ppl(g))+
+      (k=>k.length?acc(`分支 (${k.length})`,k.map(c=>`<button class="brl ${c.data.type}" data-go="${c.id}"><span class="ty">${esc(META.types[c.data.type])}</span>${esc(c.data.t)}</button>`).join(''),false):'')(kids(t))+acc(`呢步相關痛點 (${np.length})`,painList(np),false);
+  }
   if(t.kind==='stage'){
     return `<div class="meta">STAGE ${t.st} · ${esc(t.data.en)}</div><h2>${esc(t.data.zh)}</h2>`+
       acc(`步驟 (${t.ch.length})`,t.ch.map(c=>`<button class="brl stp" data-go="${c.id}">${esc(lbl(c.data))} · ${esc(c.data.t)}</button>`).join(''));
@@ -2188,10 +1836,11 @@ function detail(t){
       acc('系統 / 角色',chips(n.sys),false)+
       acc('接駁 (MLP6 / 上下游)',n.link?`<div class="note">${esc(n.link)}</div>`:'',false)+
       acc(`分支 (${ks.length})`,ks.map(c=>`<button class="brl ${c.data.type}" data-go="${c.id}"><span class="ty">${esc(META.types[c.data.type])}</span>${esc(c.data.t)}</button>`).join(''),false)+
-      acc(`呢步相關 Pain point (${nodePain.length})`,nodePain.map(p=>`<div class="pl"><button class="tick pk" data-p="${esc(p.r.split('/')[0].trim())}">${esc(p.r)}</button> ${esc(p.t)}</div>`).join(''),false);
+      acc(`呢步相關痛點 (${nodePain.length})<span class="tag inf">推論</span>`,painList(nodePain),false);
   }
-  const b=t.data,p=t.parent.data;
-  return `<div class="meta"><span class="t-${b.type}">${esc(META.types[b.type])}</span>${tag(b.src)} · 喺 <a href="#" data-go="${p.id}">${esc(lbl(p))} ${esc(p.t)}</a> 觸發</div><h2>${esc(b.t)}</h2>`+
+  const b=t.data,p=t.parent.data,pg=t.parent.kind==='grp';
+  return `<div class="meta"><span class="t-${b.type}">${esc(META.types[b.type])}</span>${tag(b.src)} · 喺 <a href="#" data-go="${t.parent.id}">${pg?esc(lbl(t.parent.parent.data))+' · '+esc(p.t):esc(lbl(p))+' '+esc(p.t)}</a> 觸發</div><h2>${esc(b.t)}</h2>`+
+    (t.src0?`<div class="sub">沿用 As-Is ${esc(lbl(t.src0))} ${esc(t.src0.t)} 嘅分支${tag('inf')}</div>`:'')+
     (branchOk(b)?'':`<div class="mxs ms-x">呢個分支唔適用於而家揀嘅產品 / 渠道</div>`)+
     acc('觸發條件',b.cond?`<div>${esc(b.cond)}</div>`:'')+acc('流程點變 / 結果',ul(b.eff))+
     acc('產品',chips(b.prod))+acc('渠道',b.ch?chips([].concat(b.ch)):'')+
@@ -2229,11 +1878,11 @@ $('#prodSel').addEventListener('change',e=>{state.row=e.target.value;applyMatrix
 $('#chSel').addEventListener('change',e=>{state.ch=e.target.value;applyMatrix()});
 $('#q').addEventListener('input',e=>{
   state.q=e.target.value.trim().toLowerCase();
-  if(state.q)Object.values(byId).forEach(t=>{if(t.kind==='br'&&text(t).includes(state.q))open.add(t.parent.id)});
+  if(state.q)Object.values(byId).forEach(t=>{if((t.kind==='br'||t.kind==='grp')&&text(t).includes(state.q)){let p=t.parent;while(p){open.add(p.id);p=p.parent}}});
   layout();
 });
 $('#openAll').onclick=()=>{Object.values(byId).forEach(t=>t.ch.length&&open.add(t.id));layout();fit()};
-$('#closeAll').onclick=()=>{Object.values(byId).forEach(t=>t.kind==='step'&&open.delete(t.id));layout();fit()};
+$('#closeAll').onclick=()=>{Object.values(byId).forEach(t=>(t.kind==='step'||t.kind==='grp')&&open.delete(t.id));layout();fit()};
 $('#fitBtn').onclick=()=>fit();
 const THEMES=[['light','☀ 淺色'],['dark','☾ 深色'],['auto','◐ 跟系統']];
 function setTheme(t){const r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.dataset.theme=t;
@@ -2276,13 +1925,14 @@ function renderPain(){
   const q=ps.q;let h='',n=0;
   PAIN_CATS.forEach(cat=>{
     if(ps.c!=='all'&&cat!==ps.c)return;
-    const rows=PAIN.filter(p=>p.c===cat&&(!q||[p.r,p.t,p.d.join(' '),p.s||'',p.v||''].join(' ').toLowerCase().includes(q)));
+    const rows=PAIN.filter(p=>p.c===cat&&(!q||[p.t,p.d.join(' '),p.c].join(' ').toLowerCase().includes(q)));
     if(!rows.length)return;n+=rows.length;
-    h+=`<h4>${esc(cat)}(${rows.length})</h4>`+rows.map(p=>{const nd=nodeById(p.n);
-      return `<div class="pi"><div class="ph"><span class="ref">${esc(p.r)}</span><span class="pt">${esc(p.t)}</span></div>
+    h+=`<h4>${esc(cat)}(${rows.length})</h4>`+rows.map(p=>{
+      const gid=TB()?p.n2:p.n,nd=TB()?TOBE.steps.find(x=>x.id===gid):nodeById(gid);
+      return `<div class="pi"><div class="ph"><span class="pt">${esc(p.t)}</span></div>
       <ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
       ${p.s?`<div class="sg">原文建議:${esc(p.s)}</div>`:''}${p.v?`<div class="vf">待核實:${esc(p.v)}</div>`:''}
-      <div class="go"><button data-n="${p.n}">→ 相關步驟 ${lbl(nd)} ${esc(nd.t)}</button></div></div>`}).join('');
+      <div class="go"><button data-n="${gid}">→ ${TB()?'To-Be':'As-Is 相關步驟'} ${esc(lbl(nd))} ${esc(nd.t)}${TB()?'':'(推論)'}</button></div></div>`}).join('');
   });
   $('#pbody').innerHTML=h||'<p class="sub">冇符合嘅 pain point</p>';
   $('#pcnt').textContent=`${n} / ${PAIN.length} 項`;
@@ -2303,7 +1953,7 @@ renderPain();
 
 // ---- product × channel matrix ----
 function branchOk(b){
-  if(b.ch&&b.ch!==state.ch)return false;
+  if(b.ch&&state.ch&&b.ch!==state.ch)return false;
   const r=state.row?MX.R[state.row]:null;if(!r||!b.prod||!b.prod.length)return true;
   return b.prod.some(t=>t==='all'||(t==='Fund'&&r.fam==='Fund')||(t==='ELN'&&r.fam==='ELN')||(t==='CorpBond'&&r.fam==='Bond'&&r.sub==='private')||(t==='RetailBond'&&r.fam!=='Fund'&&r.fam!=='ELN'&&!(r.fam==='Bond'&&r.sub==='private')))}
 const isC=id=>/^c\d+$/.test(id);
@@ -2317,6 +1967,11 @@ function mxHTML(id){if(!isC(id))return '';const c=cellFor(id);
   if(c.s==='mix')return `<div class="mxs ms-mix"><b>全部產品 · ${state.ch}</b>:視產品而定(Must ${c.cnt.m} / Conditional ${c.cnt.c} / Skip ${c.cnt.x} 個產品類別)<br>揀「產品」下拉睇個別產品。</div>`;
   return `<div class="mxs ms-${c.s}"><b>全部產品 · ${state.ch}</b>:${MX.stateName[c.s]}(所有產品一致)${c.t?`<br>${esc(c.t)}`:''}</div>`}
 function applyMatrix(){
+  if(TB()){const on=tbOn(),tot={m:0,c:0,x:0,mix:0};
+    Object.values(byId).forEach(t=>{if(t.kind!=='grp')return;const d=el(t),g=t.data,tg=d.querySelector(':scope>.mtg');d.innerHTML=html(t);if(tg)d.appendChild(tg);
+      if(on&&g.m.length){const c=tbCell(g.m[0]);d.dataset.ms=c.s;tot[c.s]++}else d.removeAttribute('data-ms')});
+    $('#mxsum').innerHTML=on?`<span class="lg lg-m">Must ${tot.m}</span><span class="lg lg-c">Conditional ${tot.c}</span><span class="lg lg-x">Skip ${tot.x}</span>${tot.mix?`<span class="lg lg-mix">視產品／渠道而定 ${tot.mix}</span>`:''}<span class="inf2">工作組沿用 As-Is 產品表規則(推論)</span>`:'';
+    layout();refreshPanel();return}
   const tot={m:0,c:0,x:0,mix:0};
   NODES.forEach(n=>{const d=el(byId[n.id]),slot=d.querySelector('.mx');
     if(!isC(n.id)){d.removeAttribute('data-ms');slot.className='mx';slot.textContent='';return}
@@ -2340,13 +1995,13 @@ function toggleMx(force){const el=$('#mx');const on=force===undefined?!el.classL
   if(on){toggleGloss(false);$('#pain').classList.remove('show');if(!mxBuilt){buildMxTable();mxBuilt=true}}
   el.classList.toggle('show',on)}
 $('#mbtn').onclick=()=>toggleMx();$('#mxx').onclick=()=>toggleMx(false);
-$('#mxwrap').addEventListener('click',e=>{const td=e.target.closest('td[data-r]');if(!td)return;
+$('#mxwrap').addEventListener('click',e=>{const td=e.target.closest('td[data-r]');if(!td)return;if(TB())setMode('asis');
   state.row=td.dataset.r;state.ch=td.dataset.ch;$('#prodSel').value=state.row;$('#chSel').value=state.ch;
   toggleMx(false);applyMatrix();goTo(td.dataset.s)});
 
 // ---- search + product dim ----
 function text(t){if(t.kind==='root')return'';if(t.kind==='stage')return (t.data.en+' '+t.data.zh).toLowerCase();const n=t.data;
-  return [t.kind==='step'?lbl(n):'',n.t,n.d,n.cond,...(n.what||[]),...(n.rules||[]),...(n.eff||[]),...(n.pain||[]),n.note,...(n.sys||[])].join(' ').toLowerCase()}
+  return [t.kind==='step'?lbl(n):'',n.t,n.d,n.cond,...(n.what||[]),...(n.rules||[]),...(n.eff||[]),...(n.pain||[]),n.note,...(n.sys||[]),n.en,...(n.items||[]),...(n.groups||[]).flatMap(g=>[g.t,...g.items])].join(' ').toLowerCase()}
 function applyDim(){
   const q=state.q;
   Object.entries(els).forEach(([id,d])=>{
@@ -2374,18 +2029,38 @@ document.addEventListener('keydown',e=>{
   if(e.target.matches('input,select'))return;
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const key=e.key.toLowerCase();
-  if(key==='m'){toggleMx();e.preventDefault();return}
+  if(key==='m'){if(TB())return;toggleMx();e.preventDefault();return}
   if(key==='p'){togglePain();e.preventDefault();return}
   if(key==='g'){toggleGloss();e.preventDefault();return}
   if(key==='f'){fit();e.preventDefault();return}
   if(e.key.startsWith('Arrow')){
-    const cur=sel?(byId[sel].kind==='br'?byId[sel].parent.id:sel):null;
-    const i=NODES.findIndex(n=>n.id===cur);const fw=e.key==='ArrowRight'||e.key==='ArrowDown';
-    const j=i<0?0:Math.max(0,Math.min(NODES.length-1,i+(fw?1:-1)));
-    goTo(NODES[j].id);e.preventDefault();
+    let c0=null;if(sel){let x=byId[sel];while(x&&x.kind!=='step')x=x.parent;c0=x?x.id:null}
+    const i=cur.findIndex(n=>n.id===c0);const fw=e.key==='ArrowRight'||e.key==='ArrowDown';
+    const j=i<0?0:Math.max(0,Math.min(cur.length-1,i+(fw?1:-1)));
+    goTo(cur[j].id);e.preventDefault();
   }
 });
 
+const MS={asis:{row:'',ch:'F2F'},tobe:{row:'',ch:''}};
+function syncSel(){const sl=$('#chSel');let o=sl.querySelector('option[value=""]');
+  if(TB()&&!o){o=new Option('全部渠道','');sl.insertBefore(o,sl.firstChild)}if(!TB()&&o)o.remove();
+  sl.value=state.ch;$('#prodSel').value=state.row}
+function setMode(m,init){
+  if(!init)MS[state.mode]={row:state.row,ch:state.ch};
+  state.mode=m;state.row=MS[m].row;state.ch=MS[m].ch;syncSel();try{localStorage.setItem('mlp4-mode',m)}catch(e){}
+  document.body.classList.toggle('tobe',m==='tobe');
+  $('#modeT').textContent=m==='tobe'?'To-Be':'As-Is';
+  document.querySelectorAll('#modeSeg button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  if(init)return;
+  closeP();if($('#mx').classList.contains('show'))toggleMx(false);
+  Object.keys(els).forEach(id=>{els[id]._p.remove();els[id].remove();delete els[id]});
+  first=true;build();
+  if(state.q)Object.values(byId).forEach(t=>{if((t.kind==='br'||t.kind==='grp')&&text(t).includes(state.q)){let p=t.parent;while(p){open.add(p.id);p=p.parent}}});
+  applyMatrix();
+  if($('#pain').classList.contains('show'))renderPain();
+}
+$('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b&&b.dataset.m!==state.mode)setMode(b.dataset.m)});
+setMode(state.mode,true);
 applyMatrix();
 })();
 </script>
