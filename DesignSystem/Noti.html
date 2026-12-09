@@ -212,7 +212,8 @@ body.nobar{--top:0px}
 .sp-dot:hover span,.sp-dot:focus-visible span{opacity:1}
 @media (max-width:900px){.sp-grid{grid-template-columns:1fr;gap:24px}.sp-title{font-size:32px}.iv-grid{grid-template-columns:1fr}.sp-wrap{width:calc(100% - 64px)}.sp-dots{right:10px}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-.page{position:absolute;left:117px;top:0;right:0;bottom:0;z-index:40;background:#f4f4f4;padding:32px 40px;overflow:auto}
+.page{position:absolute;left:96px;top:0;right:0;bottom:0;z-index:40;pointer-events:none}
+.pg-body{padding:24px 32px}
 .page[hidden]{display:none}
 .pg-crumb{font-size:13px;color:#86909c}
 .page h1{margin:4px 0 20px;font-size:28px;font-weight:700}
@@ -367,9 +368,8 @@ body.nobar{--top:0px}
         </div>
       </section>
       <section class="page" id="page" hidden aria-live="polite">
-        <div class="pg-head"><span class="pg-crumb" id="pgCrumb"></span><h1 id="pgTitle"></h1></div>
-        <div class="pg-card" id="pgCard"></div>
-        <div class="pg-ph" id="pgPh"></div>
+        <div class="h-head" id="pgTitle"></div>
+        <div class="h-body pg-body" id="pgBody"><div class="pg-card" id="pgCard" hidden></div><div class="pg-ph" id="pgPh"></div></div>
       </section>
       <button class="homehot" id="homehot" aria-label="返回首頁"></button>
       <div class="snack" id="snack"></div>
@@ -421,9 +421,9 @@ let pageOpen=false;
 function goPage(it){
   if(!it)return;dismissToasts();
   if($('#drawer').classList.contains('on')){lastFocus=null;closeDrawer()}
-  const [mod,pg]=destOf(it);$('#pgCrumb').textContent=mod+' › '+pg;$('#pgTitle').textContent=pg;$('#pgCard').hidden=true;
+  const [mod,pg]=destOf(it);$('#pgTitle').textContent=pg;$('#pgCard').hidden=true;
   const ph=$('#pgPh');ph.textContent='示範頁面';
-  $('#page').hidden=false;$('#page').scrollTop=0;pageOpen=true;
+  $('#page').hidden=false;$('#pgBody').scrollTop=0;document.activeElement&&document.activeElement.blur();pageOpen=true;
   history.pushState(null,'','#'+curMode+(hOpen?'/all':'')+'/page');
 }
 function destOf(it){
