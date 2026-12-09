@@ -22,11 +22,11 @@ body.nobar{--top:0px}
 .bell .dot{position:absolute;left:23px;top:4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#e1251b;color:#fff;font:600 10px/16px Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px #f4f4f4}
 .bell .dot[hidden]{display:none}
 /* toasts */
-.tclear{position:absolute;right:24px;top:72px;z-index:21;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:0;border-radius:14px;background:#fff;color:#1c8276;font-size:13px;box-shadow:0 4px 14px rgb(0 0 0 / .14),0 1px 3px rgb(0 0 0 / .08);animation:tin .32s cubic-bezier(.2,.8,.2,1) both}
+.tclear{position:absolute;right:24px;top:72px;z-index:44;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:0;border-radius:14px;background:#fff;color:#1c8276;font-size:13px;box-shadow:0 4px 14px rgb(0 0 0 / .14),0 1px 3px rgb(0 0 0 / .08);animation:tin .32s cubic-bezier(.2,.8,.2,1) both}
 .tclear:hover{background:#f2f3f5}
 .tclear svg{width:10px;height:10px}
 .tclear[hidden]{display:none}
-.toasts{position:absolute;right:24px;top:112px;width:360px;display:flex;flex-direction:column;gap:12px;z-index:20}
+.toasts{position:absolute;right:24px;top:112px;width:360px;display:flex;flex-direction:column;gap:12px;z-index:43}
 .toast{position:relative;width:360px;padding:16px;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgb(0 0 0 / .16),0 1px 3px rgb(0 0 0 / .08);cursor:pointer;animation:tin .32s cubic-bezier(.2,.8,.2,1) both}
 .toast:hover{box-shadow:0 8px 28px rgb(0 0 0 / .2),0 1px 3px rgb(0 0 0 / .08)}
 .toast.out{animation:tout .22s ease-in both}
@@ -41,9 +41,9 @@ body.nobar{--top:0px}
 .x:hover{background:#f2f3f5}
 .x svg{width:12px;height:12px}
 /* drawer */
-.scrim{position:absolute;inset:0;background:rgb(0 0 0 / .45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.scrim{position:absolute;inset:0;background:rgb(0 0 0 / .45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:45}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:absolute;top:0;right:0;width:480px;height:100%;background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:31;box-shadow:-8px 0 24px rgb(0 0 0 / .12)}
+.drawer{position:absolute;top:0;right:0;width:480px;height:100%;background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:46;box-shadow:-8px 0 24px rgb(0 0 0 / .12)}
 .drawer.on{transform:none}
 .d-head{height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #e5e6eb}
 .d-head h2{margin:0;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
@@ -419,12 +419,12 @@ function delItems(pred){
 function noScreen(){snack('沒有此screen design')}
 let pageOpen=false;
 function goPage(it){
-  if(!it)return;dismissToasts();
+  if(!it)return;const wasOpen=pageOpen;dismissToasts();
   if($('#drawer').classList.contains('on')){lastFocus=null;closeDrawer()}
   const [mod,pg]=destOf(it);$('#pgTitle').textContent=pg;$('#pgCard').hidden=true;
   const ph=$('#pgPh');ph.textContent='示範頁面';
   $('#page').hidden=false;$('#pgBody').scrollTop=0;document.activeElement&&document.activeElement.blur();pageOpen=true;
-  history.pushState(null,'','#'+curMode+(hOpen?'/all':'')+'/page');
+  const h='#'+curMode+(hOpen?'/all':'')+'/page';if(wasOpen)history.replaceState(null,'',h);else history.pushState(null,'',h);
 }
 function destOf(it){
   if(it.act==='查看名單')return ['銷售線索','跟進客戶名單'];
@@ -495,6 +495,7 @@ function openHist(push){
   hOpen=true;hTab='all';hCat='';hPage=1;
   if($('#drawer').classList.contains('on')){lastFocus=null;closeDrawer()}
   dismissToasts();renderHist();$('#hist').hidden=false;$('#hBody').scrollTop=0;document.activeElement&&document.activeElement.blur();
+  if(pageOpen){closePage();history.replaceState(null,'','#B/all');hPushed=true;return}
   hPushed=!!push;if(push)history.pushState(null,'','#B/all');
 }
 function closeHist(){if(!hOpen)return;hOpen=false;$('#hist').hidden=true;$('#ddMenu').hidden=true}
