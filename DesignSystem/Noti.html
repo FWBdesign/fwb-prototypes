@@ -82,6 +82,11 @@ body.nobar{--top:0px}
 .i-top{display:flex;align-items:center;gap:8px;padding-right:32px}
 .i-time{margin-left:auto;color:#4e5969;font-size:12px}
 .item .x{top:13px;right:16px}
+.grp>span{display:flex;align-items:center;gap:6px}
+.grp.tg{cursor:pointer}.grp.tg:hover{background:#f0f2f5}
+.grp .chev{display:grid;place-items:center;width:18px;height:18px;margin-left:-6px;border:0;background:none;padding:0;color:#4e5969;cursor:pointer;border-radius:4px}
+.chev svg{width:12px;height:12px;transition:transform .2s}
+.chev.open svg{transform:rotate(90deg)}
 .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#86909c;padding-bottom:80px}
 .empty svg{width:56px;height:56px;color:#c9cdd4;margin-bottom:8px}
 .empty[hidden],.list[hidden]{display:none}
@@ -277,7 +282,7 @@ body.nobar{--top:0px}
 </style>
 </head>
 <body>
-<div id="bar"><nav id="modes" aria-label="通知類型"><button data-mode="A">A 短暫通知型<span class="en">Alert-first / Ephemeral</span></button><button data-mode="B">B 持續通知型<span class="en">Persistent Activity Feed</span></button><button data-mode="C">C 待辦收件箱型<span class="en">Actionable Inbox</span></button><button data-mode="spec">研究介紹<span class="en">Overview</span></button></nav><button id="hidebar" aria-label="收起類型選單">收起 ▴</button></div>
+<div id="bar"><nav id="modes" aria-label="通知類型"><button data-mode="spec">研究介紹<span class="en">Overview</span></button><button data-mode="A">A 短暫通知型<span class="en">Alert-first / Ephemeral</span></button><button data-mode="B">B 持續通知型<span class="en">Persistent Activity Feed</span></button><button data-mode="C">C 待辦收件箱型<span class="en">Actionable Inbox</span></button></nav><button id="hidebar" aria-label="收起類型選單">收起 ▴</button></div>
 <button id="showbar" hidden aria-label="顯示類型選單">類型 ▾</button>
 <div class="ph" id="ph" hidden></div>
 <div class="spec" id="spec" hidden>
@@ -387,6 +392,12 @@ body.nobar{--top:0px}
 <script>
 (()=>{
 const CATS=['商機','銷售線索','活動','客盤','報表'];
+const A_EXTRA=[
+ {cat:'客盤',time:'2天前',title:'客戶定期存款即將到期',body:'客戶 CIF 0077412 定期存款將於下週到期',act:'查看客戶'},
+ {cat:'系統通知',time:'3天前',title:'系統升級完成',body:'系統已完成升級，新增客戶篩選功能',act:'了解詳情'},
+ {cat:'商機',time:'4天前',title:'2025 Q1 按揭轉介已分配',body:'DM239871 已分配給您，請於兩星期內跟進',act:'立即跟進'},
+ {cat:'報表',time:'1星期前',title:'3月業績報表已生成',body:'2025年3月 個人業績報表已可下載',act:'查看報表'}
+];
 const SEED=[
  {cat:'客盤',time:'剛剛',title:'客戶資產變動提示',body:'客戶 CIF 0088123 資產單日下跌超過 10%，建議盡快聯絡',act:'查看客戶',unread:1,toast:1},
  {cat:'系統通知',time:'3分鐘前',title:'系統維護通知',body:'系統將於本週六凌晨 2:00-4:00 進行維護，期間將無法使用',act:'了解詳情',unread:1,toast:1},
@@ -400,9 +411,10 @@ const SEED=[
  {cat:'銷售線索',time:'6天前',title:'跟進客戶名單更新',body:'本月需跟進的客戶名單已更新，共 15 位客戶待處理',act:'查看名單'}
 ];
 const $=s=>document.querySelector(s);
+const CHEV='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const X='<svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let items=[],timers=[],pending=[],enabled=Object.fromEntries(CATS.map(c=>[c,true])),toastOn=true,lastFocus=null,kind='C';
+let aOpen=new Set(),items=[],timers=[],pending=[],enabled=Object.fromEntries(CATS.map(c=>[c,true])),toastOn=true,lastFocus=null,kind='C';
 const SETS={A:{enabled:{...enabled},toastOn:true},B:{enabled:{...enabled},toastOn:true},C:{enabled:{...enabled},toastOn:true}};
 const NOTE={B:'分類開關只控制是否彈出提示卡片，所有通知仍會保留在通知中心。關閉「通知提示卡片」會停止所有彈出提示。系統通知不能關閉。',C:'關閉分類後，該分類的通知不會顯示在通知中心，亦不會彈出提示卡片。關閉「通知提示卡片」只會停止彈出提示，通知仍會顯示在通知中心。系統通知不能關閉。',A:'關閉分類即靜音：該分類的通知不會彈出、不會顯示在通知中心，亦不計入數字。關閉「通知提示卡片」只會停止彈出提示。系統通知不能關閉。'};
 
@@ -545,11 +557,14 @@ function renderA(){
   $('#bSeg').hidden=true;$('#readAll').hidden=$('#clearRead').hidden=true;const ca=$('#clearAll');ca.hidden=false;ca.disabled=!n;
   $('#emptyT').textContent='已全部處理';$('#empty').hidden=n>0;$('#list').hidden=!n;
   const groups=[];shown.forEach(i=>{let g=groups.find(g=>g.cat===i.cat);if(!g)groups.push(g={cat:i.cat,list:[]});g.list.push(i)});
-  $('#list').innerHTML=groups.map(g=>`<li class="grp"><span>${esc(g.cat)} (${g.list.length})</span><button data-gclear="${esc(g.cat)}">清除</button></li>`+g.list.map(i=>`<li class="item" data-id="${i.id}" tabindex="0" aria-label="${esc(i.title)}">
+  const card=i=>`<li class="item" data-id="${i.id}" tabindex="0" aria-label="${esc(i.title)}">
     <div class="i-top"><span class="tag">${esc(i.cat)}</span><span class="i-time">${esc(i.time)}</span></div>
     <div class="t-title">${esc(i.title)}</div><p class="t-body">${esc(i.body)}</p>
     <button class="act" data-act>${esc(i.act)}</button>
-    <button class="x" data-del aria-label="清除此通知">${X}</button></li>`).join('')).join('');
+    <button class="x" data-del aria-label="清除此通知">${X}</button></li>`;
+  $('#list').innerHTML=groups.map(g=>{const multi=true,open=aOpen.has(g.cat);
+    const head=`<li class="grp${multi?' tg':''}"${multi?` data-toggle="${esc(g.cat)}"`:''}><span>${multi?`<button class="chev${open?' open':''}" aria-expanded="${open}" aria-label="${open?'收起':'展開'}${esc(g.cat)}通知">${CHEV}</button>`:''}${esc(g.cat)} (${g.list.length})</span><button data-gclear="${esc(g.cat)}">清除</button></li>`;
+    return head+(open?g.list.map(card).join(''):'')}).join('');
 }
 function consume(id){items=items.filter(i=>i.id!==id);render()}
 function markRead(id){if(kind==='A')return consume(id);const it=items.find(i=>i.id===id);if(it&&it.unread){it.unread=0;render()}}
@@ -557,7 +572,9 @@ function markRead(id){if(kind==='A')return consume(id);const it=items.find(i=>i.
 $('#list').addEventListener('click',e=>{
   if(e.target.closest('#seeAll')){openHist(true);return}
   const gb=e.target.closest('[data-gclear]');if(gb){const c=gb.dataset.gclear;delItems(i=>vis(i)&&i.cat===c);return}
-  const li=e.target.closest('.item');if(!li)return;const id=+li.dataset.id;
+  const tg=e.target.closest('[data-toggle]');if(tg){const c=tg.dataset.toggle;aOpen.has(c)?aOpen.delete(c):aOpen.add(c);render();const b=$(`[data-toggle="${c}"] .chev`);if(b&&e.detail===0)b.focus();return}
+  const li=e.target.closest('.item');
+  if(!li)return;const id=+li.dataset.id;
   if(e.target.closest('[data-del]')){delItems(i=>i.id===id);return}
   const it=byId(id);
   markRead(id);goPage(it);
@@ -570,6 +587,8 @@ $('#bSeg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(
 
 /* drawer */
 function openDrawer(focusId){
+  aOpen=new Set(items.map(i=>i.cat));
+  if(kind==='A')render();
   dismissToasts();showView('center');
   lastFocus=document.activeElement;
   $('#scrim').classList.add('on');const d=$('#drawer');d.classList.add('on');d.setAttribute('aria-hidden','false');
@@ -647,7 +666,7 @@ tclear.addEventListener('click',e=>{e.stopPropagation();dismissToasts()});
 document.addEventListener('pointerdown',e=>{if(!live().length&&!pending.length)return;if(e.target.closest('.toasts,.tclear,.replay,.bell,.drawer,.snack,#bar,#showbar'))return;dismissToasts()});
 function start(){
   dismissToasts();closeDrawer();
-  items=(kind==='B'?SEED.concat(OLD).map((s,k)=>({...s,ago:agoOf(s.time)+(s.old||agoOf(s.time)>=1440?k*53:0)})).concat(genB()).map(s=>({...s,time:fmtAgo(s.ago)})):SEED).map((s,k)=>({...s,id:k,unread:!!s.unread}));lastDel=null;bFilter='all';
+  items=(kind==='B'?SEED.concat(OLD).map((s,k)=>({...s,ago:agoOf(s.time)+(s.old||agoOf(s.time)>=1440?k*53:0)})).concat(genB()).map(s=>({...s,time:fmtAgo(s.ago)})):kind==='A'?SEED.concat(A_EXTRA):SEED).map((s,k)=>({...s,id:k,unread:!!s.unread}));lastDel=null;bFilter='all';
   render();
   const queue=toastOn?items.filter(i=>i.toast&&vis(i)).reverse():[];
   queue.forEach((it,k)=>timers.push(setTimeout(()=>arrive(it),600+k*700)));
@@ -657,7 +676,7 @@ $('#replay').onclick=e=>{e.stopPropagation();start()};
 const MODES={A:'A 短暫通知型 · Alert-first / Ephemeral',B:'B 持續通知型 · Persistent Activity Feed',C:'C 待辦收件箱型 · Actionable Inbox',spec:'研究介紹'};
 let curMode='';
 function setMode(m){
-  if(!MODES[m])m='C';
+  if(!MODES[m])m='spec';
   curMode=m;closePage();closeHist();
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-current',b.dataset.mode===m?'true':'false'));
   const live_=m==='A'||m==='B'||m==='C';
