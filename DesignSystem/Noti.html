@@ -559,6 +559,7 @@ function renderA(){
   const cats=[...new Set(shown.map(i=>i.cat))],allShut=!!n&&cats.every(c=>!aOpen.has(c)),fa=$('#foldAll');fa.hidden=false;fa.disabled=!n;fa.dataset.open=allShut?'0':'1';fa.innerHTML=(allShut?FOLD_DN:FOLD_UP)+(allShut?'展開全部':'收起全部');
   $('#emptyT').textContent='已全部處理';$('#empty').hidden=n>0;$('#list').hidden=!n;
   const groups=[];shown.forEach(i=>{let g=groups.find(g=>g.cat===i.cat);if(!g)groups.push(g={cat:i.cat,list:[]});g.list.push(i)});
+  const GORD=['客盤','系統通知','活動','商機','銷售線索','報表'],gi=c=>{const k=GORD.indexOf(c);return k<0?99:k};groups.sort((a,b)=>gi(a.cat)-gi(b.cat));
   const card=i=>`<li class="item" data-id="${i.id}" tabindex="0" aria-label="${esc(i.title)}">
     <div class="i-top"><span class="tag">${esc(i.cat)}</span><span class="i-time">${esc(i.time)}</span></div>
     <div class="t-title">${esc(i.title)}</div><p class="t-body">${esc(i.body)}</p>
